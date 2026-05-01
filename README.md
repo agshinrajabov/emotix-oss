@@ -1,268 +1,571 @@
-# Emotix
+<div align="center">
 
-> An open-source AI market research platform. Ask any question about your market, get evidence-backed answers with real source URLs.
+<img src="https://emotix.co/logo.svg" width="64" height="64" alt="Emotix" />
 
-Think Perplexity, but purpose-built for startup founders, product teams, and consultants who need market sizing, competitor analysis, user personas, and pricing strategy backed by real internet evidence — not AI hallucinations.
+# EMOTIX
 
-**Status:** Open-sourced after 6 months of full-time development. Did not find product-market fit. Hopefully useful to someone else — fork it, ship it, learn from it.
+### Your AI Research Team — Open Source
 
----
+Ask anything about your market. AI agents search real sources and deliver structured research cards in minutes.
 
-## What's inside
+<br />
 
-This monorepo contains four apps:
+[![License: MIT](https://img.shields.io/badge/License-MIT-6172f3.svg?style=flat-square&labelColor=0a0a0b)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-6172f3.svg?style=flat-square&labelColor=0a0a0b)](https://www.typescriptlang.org/)
+[![Node](https://img.shields.io/badge/Node-20+-6172f3.svg?style=flat-square&labelColor=0a0a0b)](https://nodejs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-6172f3.svg?style=flat-square&labelColor=0a0a0b)](https://nextjs.org/)
+[![Status](https://img.shields.io/badge/Status-Released-6172f3.svg?style=flat-square&labelColor=0a0a0b)](#)
 
-| App | Stack | Purpose |
-|-----|-------|---------|
-| `backend/` | TypeScript, Express, Socket.IO, TypeORM, PostgreSQL, Redis | API server + multi-agent AI pipeline + 55 research tools |
-| `frontend/` | Next.js 14, React 18, Zustand, Tailwind, Framer Motion | User-facing app with real-time chat and research cards |
-| `superadmin/` | Next.js 14, React 18, Tailwind | Admin dashboard for users, content, AI config |
-| `landing-page/` | Next.js 14 (static export) | Marketing site + blog (deployed on Cloudflare Pages) |
+<br />
 
-### Highlights
+[**Quick Start**](#-quick-start) ·
+[**Architecture**](#-architecture) ·
+[**Tech Stack**](#-tech-stack) ·
+[**Why Open Source**](#-why-open-source) ·
+[**License**](#-license)
 
-- **55 AI research tools** — competitor analysis, market sizing, user personas, SWOT, GTM strategy, pricing, wireframes, and more
-- **Multi-agent pipeline** — agents collaborate to research, analyze, and synthesize
-- **Real web search via SearXNG** — Google, Brave, DuckDuckGo, Bing, Qwant aggregated, self-hosted
-- **Smart intent classification** — routes user questions to the right research tools automatically
-- **Card validation pipeline** — normalizer, schema validation, quality scoring, deduplication
-- **Real-time chat** — WebSocket streaming with live agent progress
-- **Stripe subscriptions** — Starter / Pro tiers with credit system
-- **Email automation** — 5-email onboarding drip via Resend
-- **Auth** — JWT, Google OAuth, magic links
+</div>
+
+<br />
 
 ---
 
-## Quick start
+<br />
 
-### 1. Prerequisites
+## What is Emotix
+
+> Think Perplexity, but purpose-built for **founders**, **product teams**, and **consultants** who need market sizing, competitor analysis, user personas, and pricing strategy backed by **real internet evidence** — not AI hallucinations.
+
+Built over **6 months** of full-time engineering. Released to the world after not finding product-market fit. The product works. Distribution didn't.
+
+If you can give it a home, take it.
+
+<br />
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                  │
+│   "What's the TAM for AI dating apps in Southeast Asia?"        │
+│                                                                  │
+│         ↓                                                        │
+│                                                                  │
+│   ⚡ Intent Classifier  →  Market Sizing                         │
+│   🔍 SearXNG            →  47 sources fetched                   │
+│   🤖 3 agents           →  Synthesizing in parallel             │
+│                                                                  │
+│         ↓                                                        │
+│                                                                  │
+│   📊 Market Card        →  $2.3B, 18.4% CAGR                    │
+│   👥 Persona Card       →  3 user segments                      │
+│   ⚔️  Competitor Card   →  5 incumbents w/ traffic              │
+│   📚 Citations          →  47 source URLs                       │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+<br />
+
+---
+
+<br />
+
+## What's Inside
+
+A **monorepo** with four production-ready apps:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### `backend/`
+**Express + TypeScript**
+
+Multi-agent AI orchestration, 55 research tools, real web search via SearXNG, Stripe billing, WebSocket streaming, JWT + Google OAuth.
+
+</td>
+<td width="50%" valign="top">
+
+### `frontend/`
+**Next.js 14 + React 18**
+
+User-facing chat interface, real-time card rendering, 15+ research card types, Zustand state, Tailwind, Framer Motion.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### `superadmin/`
+**Next.js 14 + Tailwind**
+
+Full admin dashboard. User management, system health, AI model config, blog CMS, promo codes, announcements.
+
+</td>
+<td width="50%" valign="top">
+
+### `landing-page/`
+**Next.js (Static Export)**
+
+Marketing site with SEO-optimized blog. Built for Cloudflare Pages. Article schemas, OG tags, FAQ schemas.
+
+</td>
+</tr>
+</table>
+
+<br />
+
+---
+
+<br />
+
+## ⚡ Highlights
+
+<table>
+<tr>
+<td>
+
+**🧠 55 Research Tools**
+Competitor analysis, market sizing, personas, SWOT, GTM strategy, pricing analysis, wireframes, and more.
+
+</td>
+<td>
+
+**🤖 Multi-Agent Pipeline**
+Agents collaborate in parallel — research, validate, synthesize, normalize — all in one request.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**🔍 Real Web Search**
+SearXNG aggregates Google, Brave, DuckDuckGo, Bing, Qwant. Self-hosted. Zero hallucinations.
+
+</td>
+<td>
+
+**🎯 Smart Routing**
+Intent classifier routes user questions to the right tools automatically. No prompt engineering required.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**💳 Stripe Billing**
+Full subscription system with credit packs, top-ups, and webhook handling — already integrated.
+
+</td>
+<td>
+
+**📨 Email Automation**
+5-email onboarding drip via Resend. Tracking webhook for opens/clicks. All built-in.
+
+</td>
+</tr>
+</table>
+
+<br />
+
+---
+
+<br />
+
+## 🚀 Quick Start
+
+### Prerequisites
 
 - **Node.js 20+** and **npm**
 - **Docker** (for PostgreSQL, Redis, SearXNG)
-- API keys for Google Gemini, DeepSeek, OpenAI, Resend (free tiers work)
+- API keys: Google Gemini, DeepSeek, OpenAI, Resend
 
-### 2. Clone and install
-
-```bash
-git clone https://github.com/yourusername/emotix.git
-cd emotix
-
-# Install dependencies in each app
-cd backend && npm install && cd ..
-cd frontend && npm install && cd ..
-cd superadmin && npm install && cd ..
-cd landing-page && npm install && cd ..
-```
-
-### 3. Start infrastructure
+### One-shot setup
 
 ```bash
+# 1. Clone
+git clone https://github.com/agshinrajabov/emotix-oss.git
+cd emotix-oss
+
+# 2. Start infrastructure (Postgres + Redis + SearXNG)
 docker compose up -d
-```
 
-This starts PostgreSQL (port 5432), Redis (port 6379), and SearXNG (port 8888).
-
-### 4. Configure environment
-
-```bash
+# 3. Configure backend
 cp backend/.env.example backend/.env
-# Edit backend/.env and fill in your API keys
+# → Edit backend/.env and fill in your API keys
+
+# 4. Install everything
+npm install --workspaces
+
+# 5. Run migrations
+cd backend && npm run migration:run && cd ..
 ```
 
-Minimum required keys:
-- `JWT_SECRET` — generate with `openssl rand -base64 32`
-- `GOOGLE_AI_API_KEY` — [Google AI Studio](https://aistudio.google.com/apikey)
-- `DEEPSEEK_API_KEY` — [DeepSeek Platform](https://platform.deepseek.com/api_keys)
-- `OPENAI_API_KEY` — [OpenAI](https://platform.openai.com/api-keys)
-- `RESEND_API_KEY` — [Resend](https://resend.com/api-keys)
-
-### 5. Run database migrations
-
-```bash
-cd backend
-npm run migration:run
-```
-
-### 6. Start the apps
+### Run the apps
 
 In separate terminals:
 
 ```bash
-# Backend (port 3001)
-cd backend && npm run dev
-
-# Frontend (port 3000)
-cd frontend && npm run dev
-
-# Superadmin (port 3002)
-cd superadmin && npm run dev
-
-# Landing page (port 3003) — optional
-cd landing-page && npm run dev
+npm run dev:backend     # → http://localhost:3001
+npm run dev:frontend    # → http://localhost:3000
+npm run dev:superadmin  # → http://localhost:3002
+npm run dev:landing     # → http://localhost:3003 (optional)
 ```
 
-Open http://localhost:3000 — sign up and start chatting with the AI agents.
+Open **http://localhost:3000** and sign up. You're researching markets.
+
+<br />
+
+### Required API Keys
+
+| Service | Why | Get it |
+|---------|-----|--------|
+| **Google Gemini** | Primary AI model | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| **DeepSeek** | Fallback AI model | [platform.deepseek.com](https://platform.deepseek.com/api_keys) |
+| **OpenAI** | Web search tool calls | [platform.openai.com](https://platform.openai.com/api-keys) |
+| **Resend** | Transactional email | [resend.com](https://resend.com/api-keys) |
+| **Stripe** | Payments (optional) | [dashboard.stripe.com](https://dashboard.stripe.com/apikeys) |
+
+<br />
 
 ---
 
-## Architecture
+<br />
+
+## 🏗 Architecture
+
+<div align="center">
+
+```mermaid
+graph TB
+    subgraph Clients
+        F[Frontend<br/>Next.js :3000]
+        S[Superadmin<br/>Next.js :3002]
+        L[Landing<br/>Static]
+    end
+
+    subgraph Backend
+        B[Express + Socket.IO<br/>:3001]
+        IC[Intent Classifier]
+        TS[Tool Selector]
+        AG[Agent Orchestra]
+        CN[Card Normalizer]
+    end
+
+    subgraph Infrastructure
+        PG[(PostgreSQL<br/>:5432)]
+        RD[(Redis<br/>:6379)]
+        SX[SearXNG<br/>:8888]
+    end
+
+    subgraph AI
+        GM[Gemini]
+        DS[DeepSeek]
+        OA[OpenAI]
+    end
+
+    F -.HTTP/WS.-> B
+    S -.HTTP.-> B
+    B --> IC --> TS --> AG --> CN
+    AG --> SX
+    AG --> GM
+    AG --> DS
+    AG --> OA
+    B --> PG
+    B --> RD
+
+    style F fill:#6172f3,stroke:#0a0a0b,color:#fff
+    style S fill:#6172f3,stroke:#0a0a0b,color:#fff
+    style B fill:#0a0a0b,stroke:#6172f3,color:#fff
+    style AG fill:#0a0a0b,stroke:#6172f3,color:#fff
+```
+
+</div>
+
+### How a research request flows
 
 ```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  Frontend   │     │ Superadmin  │     │   Landing   │
-│  Next.js 14 │     │  Next.js 14 │     │   Next.js   │
-│   :3000     │     │   :3002     │     │   :3003     │
-└──────┬──────┘     └──────┬──────┘     └─────────────┘
-       │                   │
-       │  HTTP + WebSocket │
-       └─────────┬─────────┘
-                 │
-        ┌────────▼────────┐
-        │     Backend     │
-        │  Express.js     │
-        │   :3001         │
-        └─┬───┬───┬───┬───┘
-          │   │   │   │
-    ┌─────▼┐ ┌▼─┐ ┌▼─┐ ┌▼──────┐
-    │ PG   │ │R │ │SX│ │AI APIs│
-    │ :5432│ │6 │ │88│ │Gemini │
-    │      │ │3 │ │88│ │DeepSk │
-    │      │ │7 │ │  │ │OpenAI │
-    │      │ │9 │ │  │ │       │
-    └──────┘ └──┘ └──┘ └───────┘
+1.  User message               →  "What's the TAM for X?"
+2.  Intent Classifier          →  category: market_sizing
+3.  Tool Selector              →  picks 1-3 tools from 55
+4.  Agents execute in parallel →  SearXNG + AI synthesis
+5.  Card Normalizer            →  Zod validation + dedup
+6.  WebSocket streams          →  cards render live in chat
 ```
 
-### Multi-agent pipeline (high level)
-
-1. **Intent classifier** receives user message → categorizes (market_validation, competitor_analysis, etc.)
-2. **Tool selector** chooses 1-3 research tools from the 55 available
-3. **Agents execute in parallel** — each calls SearXNG for real web data + AI for synthesis
-4. **Card normalizer** validates output against Zod schemas, scores quality, deduplicates
-5. **WebSocket streams** results to frontend as cards render
-
-See `backend/src/services/` for the agent orchestration logic.
+<br />
 
 ---
 
-## Tech stack
+<br />
+
+## 🛠 Tech Stack
+
+<table>
+<tr>
+<td valign="top" width="33%">
 
 **Backend**
-- TypeScript 5, Node.js 20+, Express.js, Socket.IO
-- TypeORM (PostgreSQL 15+), Bull (Redis), Zod
-- Passport.js (JWT, Google OAuth)
-- AI SDKs: `@google/generative-ai`, OpenAI, DeepSeek
-- Stripe SDK, Resend SDK
-- Sentry, Winston
+- TypeScript 5
+- Node.js 20+
+- Express.js
+- Socket.IO
+- TypeORM
+- PostgreSQL 15+
+- Redis 7
+- Bull (queues)
+- Zod
+- Passport.js
 
-**Frontend & Superadmin**
-- Next.js 14 (App Router), React 18, TypeScript
-- Tailwind CSS, shadcn/ui, Radix UI, Framer Motion
-- Zustand (state), TanStack Query (data fetching)
-- Socket.IO client, react-markdown
+</td>
+<td valign="top" width="33%">
+
+**Frontend**
+- Next.js 14 (App Router)
+- React 18
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- Framer Motion
+- Zustand
+- TanStack Query
+- Socket.IO Client
+
+</td>
+<td valign="top" width="33%">
 
 **Infrastructure**
-- PostgreSQL 15, Redis 7, SearXNG (Docker)
-- Sentry (error tracking), Winston (logging)
-- PM2 (process management), Nginx (reverse proxy)
-- Cloudflare Pages (static landing page)
+- SearXNG (self-hosted)
+- Stripe (subscriptions)
+- Resend (email)
+- Sentry (errors)
+- Winston (logs)
+- PM2 (process)
+- Nginx (proxy)
+- Cloudflare Pages
+- Docker
+
+</td>
+</tr>
+</table>
+
+**AI Providers** — `Google Gemini` (primary) → `DeepSeek` (fallback) → `OpenAI` (web search)
+
+<br />
 
 ---
 
-## What works, what doesn't
+<br />
 
-### ✅ What's solid
-- Production-tested, deployed for 6 months on a Hetzner VPS
+## ✅ What Works · ⚠️ What Doesn't
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+### ✅ What's Solid
+
+- Production-tested for 6 months on Hetzner VPS
 - 425 real users signed up over the lifetime
-- Stripe billing fully integrated and tested
+- Full Stripe billing integration, tested
 - 55 research tools tested in production
-- WebSocket streaming, card rendering, all polished
+- WebSocket streaming, card rendering polished
 - Comprehensive admin panel
+- Email onboarding drip system
+- Multi-provider AI failover
 
-### ⚠️ Known issues / things to fix
-- Gemini occasionally returns `MALFORMED_FUNCTION_CALL` — there's a retry mechanism but it's not perfect
-- Rate limiting on free tier is loose
-- No automated tests for most agent logic (manual QA only)
-- Some legacy specs/tasks referenced in `specs/` directory are outdated
+</td>
+<td valign="top" width="50%">
+
+### ⚠️ Known Issues
+
+- Gemini occasionally returns `MALFORMED_FUNCTION_CALL`
+- Free tier rate limiting is loose
+- Limited automated tests for agent logic
+- Some `specs/` docs are outdated
+- No automatic schema migration in CI
+
+</td>
+</tr>
+</table>
+
+<br />
 
 ### 💔 What didn't work
-- Honest answer: **distribution.** The product itself works. But the AI research space is brutally competitive (Perplexity, ChatGPT with web search, Gemini Pro). 425 signups, $0 MRR, ~0% email engagement after 6 months.
-- If you're forking this, **start with distribution, not features.**
+
+> The product works. **Distribution didn't.**
+>
+> The AI research space is competitive (Perplexity, ChatGPT, Gemini Pro). 425 signups, $0 MRR, near-zero email engagement after 6 months.
+>
+> If you fork this, **start with distribution, not features.**
+
+<br />
 
 ---
 
-## Use cases for forking
+<br />
 
-- **Reposition for B2B** — sell as research API to other SaaS products
-- **Vertical focus** — pick one industry (real estate, healthcare, finance) and add proprietary data
-- **White-label for accelerators / consultants**
-- **Strip out the multi-agent engine** and use it for a different AI product
-- **Educational** — read the code to learn how multi-agent AI pipelines work in production
+## 🎯 Use Cases for Forking
+
+<table>
+<tr>
+<td>
+
+**🔌 B2B API**
+Sell research as a service to other SaaS products. The pipeline is the moat.
+
+</td>
+<td>
+
+**🎯 Vertical Focus**
+Pick one industry (fintech, healthtech, real estate). Add proprietary data.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**🤝 White-Label**
+Resell to accelerators and consulting firms doing portfolio research.
+
+</td>
+<td>
+
+**🧬 Engine Extract**
+Strip out the multi-agent pipeline. Use it for a different AI product.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**📚 Educational**
+Read the code. Learn how multi-agent AI pipelines work in production.
+
+</td>
+<td>
+
+**🚀 Restart**
+Take it, rebrand it, find the audience I couldn't.
+
+</td>
+</tr>
+</table>
+
+<br />
 
 ---
 
-## Project structure
+<br />
+
+## 📁 Project Structure
 
 ```
-emotix/
-├── README.md                    # this file
-├── LICENSE                      # MIT
-├── docker-compose.yml           # PostgreSQL + Redis + SearXNG
-├── .gitignore
+emotix-oss/
+├── README.md
+├── LICENSE                       MIT
+├── docker-compose.yml            Postgres + Redis + SearXNG
+├── package.json                  npm workspaces
 │
-├── backend/                     # Express API + AI agents
+├── backend/                      Express API + AI agents
 │   ├── src/
-│   │   ├── routes/              # 60+ API endpoints
-│   │   ├── services/            # Agent orchestration, tool registry
-│   │   ├── entities/            # TypeORM models
-│   │   ├── middleware/          # Auth, rate limiting, validation
-│   │   ├── migrations/          # Database migrations
-│   │   └── framework/aiOrchestra/  # Multi-provider AI routing
+│   │   ├── routes/               60+ API endpoints
+│   │   ├── services/             Agent orchestration, tool registry
+│   │   ├── entities/             TypeORM models
+│   │   ├── middleware/           Auth, rate limiting, validation
+│   │   ├── migrations/           DB migrations
+│   │   └── framework/aiOrchestra/  Multi-provider AI routing
 │   ├── tests/
 │   └── .env.example
 │
-├── frontend/                    # User-facing Next.js app
-│   ├── app/
-│   ├── components/
-│   ├── lib/
-│   └── stores/                  # Zustand stores
+├── frontend/                     User-facing app
+│   ├── app/                      Next.js routes
+│   ├── components/               UI components
+│   ├── lib/                      API clients, utilities
+│   └── stores/                   Zustand stores
 │
-├── superadmin/                  # Admin dashboard
+├── superadmin/                   Admin dashboard
 │   ├── app/
 │   └── components/
 │
-└── landing-page/                # Marketing site + blog
+└── landing-page/                 Marketing site
     ├── app/
     └── components/
 ```
 
----
-
-## Contributing
-
-This project is provided as-is. Pull requests welcome but not actively maintained. Fork freely.
-
-If you build something cool with this codebase, I'd love to hear about it — open an issue.
+<br />
 
 ---
 
-## License
+<br />
 
-MIT — see [LICENSE](./LICENSE).
+## 🌍 Why Open Source
 
-You can do anything with this code: use it commercially, modify it, redistribute it. No attribution required (but appreciated).
+<div align="center">
 
----
+> **The hardest part of being a founder isn't building.**
+> **It's knowing when to stop.**
 
-## Credits
+</div>
 
-Built by [Agshin Rajabov](https://github.com/agshinrajabov) over 6 months of full-time work.
+<br />
 
-Thanks to the open-source projects this stands on: Next.js, Express, TypeORM, SearXNG, and the AI providers (Google Gemini, DeepSeek, OpenAI).
+I built Emotix for 6 months. It's an impressive product. It does not have product-market fit.
 
----
+I'm releasing the code instead of letting it rot. **MIT license** — do whatever you want with it.
 
-## Why is this open-source?
-
-Honest version: I built it, couldn't find product-market fit, decided to release it instead of letting the code rot on a shelf. If even one person learns something from it or builds something successful on top of it, that's a win.
+If even one person learns something from this codebase, or builds something successful on top of it, that's a win for me.
 
 The lesson I'm taking forward: **building is the easy part. Distribution is everything.**
+
+<br />
+
+---
+
+<br />
+
+## 🤝 Contributing
+
+This project is provided **as-is**. Pull requests welcome but not actively maintained.
+
+If you build something cool with this codebase, [open an issue](https://github.com/agshinrajabov/emotix-oss/issues) and tell me about it. Genuinely curious what people will do with it.
+
+<br />
+
+---
+
+<br />
+
+## 📜 License
+
+**MIT** — see [LICENSE](./LICENSE)
+
+You can do anything with this code. Use it commercially, modify it, sell it, fork it. No attribution required (but appreciated).
+
+<br />
+
+---
+
+<br />
+
+## 👤 Credits
+
+Built by **[Agshin Rajabov](https://github.com/agshinrajabov)** over 6 months of full-time work.
+
+Thanks to the open-source projects this stands on:
+
+`Next.js` · `Express` · `TypeORM` · `SearXNG` · `Tailwind CSS` · `shadcn/ui` · `Framer Motion` · `Stripe` · `Resend`
+
+And the AI providers: `Google Gemini` · `DeepSeek` · `OpenAI`
+
+<br />
+
+<div align="center">
+
+<sub>If this helps you, star the repo. ⭐</sub>
+
+<br /><br />
+
+<sub>Made in Tallinn, Estonia · 🇪🇪</sub>
+
+</div>
