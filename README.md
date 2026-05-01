@@ -1,13 +1,8 @@
 <div align="center">
 
-<img src="https://emotix.co/logo.svg" width="64" height="64" alt="Emotix" />
+<img src="./.github/assets/hero.svg" alt="Emotix — Your AI Research Team. Open Source." width="100%" />
 
-# EMOTIX
-
-### Your AI Research Team — Open Source
-
-Ask anything about your market. AI agents search real sources and deliver structured research cards in minutes.
-
+<br />
 <br />
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6172f3.svg?style=flat-square&labelColor=0a0a0b)](./LICENSE)
@@ -42,26 +37,11 @@ If you can give it a home, take it.
 
 <br />
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                                                                  │
-│   "What's the TAM for AI dating apps in Southeast Asia?"        │
-│                                                                  │
-│         ↓                                                        │
-│                                                                  │
-│   ⚡ Intent Classifier  →  Market Sizing                         │
-│   🔍 SearXNG            →  47 sources fetched                   │
-│   🤖 3 agents           →  Synthesizing in parallel             │
-│                                                                  │
-│         ↓                                                        │
-│                                                                  │
-│   📊 Market Card        →  $2.3B, 18.4% CAGR                    │
-│   👥 Persona Card       →  3 user segments                      │
-│   ⚔️  Competitor Card   →  5 incumbents w/ traffic              │
-│   📚 Citations          →  47 source URLs                       │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
-```
+<div align="center">
+
+<img src="./.github/assets/pipeline.svg" alt="Emotix research pipeline" width="100%" />
+
+</div>
 
 <br />
 
@@ -233,8 +213,6 @@ Open **http://localhost:3000** and sign up. You're researching markets.
 
 ## 🏗 Architecture
 
-<div align="center">
-
 ```mermaid
 graph TB
     subgraph Clients
@@ -277,19 +255,6 @@ graph TB
     style S fill:#6172f3,stroke:#0a0a0b,color:#fff
     style B fill:#0a0a0b,stroke:#6172f3,color:#fff
     style AG fill:#0a0a0b,stroke:#6172f3,color:#fff
-```
-
-</div>
-
-### How a research request flows
-
-```
-1.  User message               →  "What's the TAM for X?"
-2.  Intent Classifier          →  category: market_sizing
-3.  Tool Selector              →  picks 1-3 tools from 55
-4.  Agents execute in parallel →  SearXNG + AI synthesis
-5.  Card Normalizer            →  Zod validation + dedup
-6.  WebSocket streams          →  cards render live in chat
 ```
 
 <br />

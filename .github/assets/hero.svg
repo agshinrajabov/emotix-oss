@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Emotix — Your AI Research Team. Open Source.</title>
+  <desc id="desc">Hero banner for the Emotix open-source repository.</desc>
+
+  <defs>
+    <!-- Subtle gradient background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0b"/>
+      <stop offset="100%" stop-color="#15151a"/>
+    </linearGradient>
+
+    <!-- Indigo glow -->
+    <radialGradient id="glow" cx="0.85" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6172f3" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#6172f3" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#6172f3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Grid pattern -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1f1f24" stroke-width="1"/>
+    </pattern>
+
+    <!-- Accent glow filter -->
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <rect width="1200" height="480" fill="url(#grid)" opacity="0.6"/>
+  <rect width="1200" height="480" fill="url(#glow)"/>
+
+  <!-- Top accent line -->
+  <rect x="0" y="0" width="1200" height="2" fill="#6172f3" opacity="0.6"/>
+
+  <!-- Bottom-left ID label -->
+  <g transform="translate(64, 56)">
+    <rect width="8" height="8" fill="#6172f3"/>
+    <text x="20" y="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#78716c" letter-spacing="2">
+      OPEN SOURCE — MIT
+    </text>
+  </g>
+
+  <!-- Top-right meta -->
+  <g transform="translate(1136, 56)" text-anchor="end">
+    <text font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#78716c" letter-spacing="2">
+      v1.0 · TALLINN, EE
+    </text>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(64, 200)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="120" font-weight="800" letter-spacing="-6" fill="#fafaf9">
+      EMOTIX
+    </text>
+    <!-- Period block -->
+    <rect x="538" y="-12" width="22" height="22" fill="#6172f3"/>
+  </g>
+
+  <!-- Tagline -->
+  <text x="64" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="26" font-weight="500" fill="#fafaf9" letter-spacing="-0.5">
+    Your AI Research Team.
+  </text>
+  <text x="64" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="26" font-weight="400" fill="#78716c" letter-spacing="-0.5">
+    Multi-agent pipeline · Real web search · 55 research tools
+  </text>
+
+  <!-- Stack chips -->
+  <g transform="translate(64, 360)" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500">
+    <g>
+      <rect width="92" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="46" y="18" text-anchor="middle" fill="#fafaf9">TypeScript</text>
+    </g>
+    <g transform="translate(102, 0)">
+      <rect width="80" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="40" y="18" text-anchor="middle" fill="#fafaf9">Next.js 14</text>
+    </g>
+    <g transform="translate(192, 0)">
+      <rect width="80" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="40" y="18" text-anchor="middle" fill="#fafaf9">Express</text>
+    </g>
+    <g transform="translate(282, 0)">
+      <rect width="86" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="43" y="18" text-anchor="middle" fill="#fafaf9">PostgreSQL</text>
+    </g>
+    <g transform="translate(378, 0)">
+      <rect width="64" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="32" y="18" text-anchor="middle" fill="#fafaf9">Redis</text>
+    </g>
+    <g transform="translate(452, 0)">
+      <rect width="76" height="28" rx="14" fill="none" stroke="#2a2a30" stroke-width="1"/>
+      <text x="38" y="18" text-anchor="middle" fill="#fafaf9">SearXNG</text>
+    </g>
+    <g transform="translate(538, 0)">
+      <rect width="106" height="28" rx="14" fill="#6172f3" stroke="#6172f3"/>
+      <text x="53" y="18" text-anchor="middle" fill="#fafaf9" font-weight="600">+ 4 AI models</text>
+    </g>
+  </g>
+
+  <!-- Right side decoration: stylized agent cards -->
+  <g transform="translate(820, 100)" filter="url(#softGlow)">
+    <!-- Card 1: Market -->
+    <g opacity="0.95">
+      <rect width="280" height="64" rx="8" fill="#15151a" stroke="#2a2a30"/>
+      <rect x="0" y="0" width="3" height="64" fill="#6172f3"/>
+      <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="11" fill="#78716c" letter-spacing="1.5">MARKET DATA</text>
+      <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#fafaf9">$2.3B · 18.4% CAGR</text>
+      <circle cx="252" cy="32" r="4" fill="#6172f3"/>
+    </g>
+
+    <!-- Card 2: Competitor -->
+    <g transform="translate(0, 84)" opacity="0.85">
+      <rect width="280" height="64" rx="8" fill="#15151a" stroke="#2a2a30"/>
+      <rect x="0" y="0" width="3" height="64" fill="#6172f3"/>
+      <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="11" fill="#78716c" letter-spacing="1.5">COMPETITOR</text>
+      <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#fafaf9">5 incumbents · 12 metrics</text>
+      <circle cx="252" cy="32" r="4" fill="#6172f3"/>
+    </g>
+
+    <!-- Card 3: Persona -->
+    <g transform="translate(0, 168)" opacity="0.7">
+      <rect width="280" height="64" rx="8" fill="#15151a" stroke="#2a2a30"/>
+      <rect x="0" y="0" width="3" height="64" fill="#6172f3"/>
+      <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="11" fill="#78716c" letter-spacing="1.5">USER PERSONAS</text>
+      <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#fafaf9">3 segments identified</text>
+      <circle cx="252" cy="32" r="4" fill="#6172f3"/>
+    </g>
+
+    <!-- Card 4: Citations -->
+    <g transform="translate(0, 252)" opacity="0.5">
+      <rect width="280" height="64" rx="8" fill="#15151a" stroke="#2a2a30"/>
+      <rect x="0" y="0" width="3" height="64" fill="#6172f3"/>
+      <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="11" fill="#78716c" letter-spacing="1.5">CITATIONS</text>
+      <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#fafaf9">47 source URLs</text>
+      <circle cx="252" cy="32" r="4" fill="#6172f3"/>
+    </g>
+  </g>
+</svg>
