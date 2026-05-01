@@ -1,0 +1,217 @@
+/* ProductViewer.module.css - Emotix Design System */
+
+.container {
+    min-height: 100vh;
+    background-color: var(--surface-lv1);
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--surface-pure);
+    border-bottom: 1px solid var(--stroke-secondary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.headerContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iconWrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--blue-primary-100);
+}
+
+.iconWrapper svg {
+    color: var(--blue-primary-500);
+}
+
+.titleSection h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.productLabel {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue-primary-500);
+}
+
+/* Header Actions */
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resourcesBtn {
+    padding: 8px 12px;
+    border-radius: var(--radius-8);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--stroke-secondary);
+    background-color: var(--surface-pure);
+    color: var(--text-secondary);
+}
+
+.resourcesBtn:hover {
+    background-color: var(--surface-lv1);
+    border-color: var(--neutral-300);
+}
+
+.resourcesBtnActive {
+    background-color: var(--blue-primary-100);
+    border-color: var(--blue-primary-500);
+    color: var(--blue-primary-500);
+}
+
+.exportBtn {
+    padding: 8px 14px;
+    border-radius: var(--radius-8);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    background-color: var(--blue-primary-500);
+    color: var(--text-white);
+}
+
+.exportBtn:hover {
+    background-color: var(--blue-primary-700);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.shareBtn {
+    padding: 8px;
+    border-radius: var(--radius-8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--stroke-secondary);
+    background-color: var(--surface-pure);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shareBtn:hover {
+    background-color: var(--surface-lv1);
+}
+
+/* Main Content */
+.mainContent {
+    transition: margin-right 0.3s ease;
+}
+
+.mainContentWithPanel {
+    margin-right: 384px;
+}
+
+.contentWrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Product Placeholder Cards */
+.placeholderCard {
+    background-color: var(--surface-pure);
+    border: 2px solid var(--stroke-secondary);
+    border-radius: var(--radius-12);
+    padding: 48px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.placeholderCard h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 16px 0 8px;
+}
+
+.placeholderCard p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Icon color variants */
+.iconSoftware {
+    background-color: #ecfdf5;
+}
+
+.iconSoftware svg {
+    color: #10b981;
+}
+
+.iconDesign {
+    background-color: #f3e8ff;
+}
+
+.iconDesign svg {
+    color: #8b5cf6;
+}
+
+.iconResearch {
+    background-color: #dbeafe;
+}
+
+.iconResearch svg {
+    color: #3b82f6;
+}
+
+.iconCampaign {
+    background-color: #fff7ed;
+}
+
+.iconCampaign svg {
+    color: #f97316;
+}
+
+.iconPresentation {
+    background-color: var(--blue-primary-100);
+}
+
+.iconPresentation svg {
+    color: var(--blue-primary-500);
+}
+
+.iconDefault {
+    background-color: var(--surface-lv1);
+}
+
+.iconDefault svg {
+    color: var(--text-secondary);
+}

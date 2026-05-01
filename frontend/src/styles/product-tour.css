@@ -1,0 +1,179 @@
+/* 🎨 Emotix Product Tour - Custom Styles (Design System) */
+
+/* Override driver.js default styles with Emotix design system */
+
+/* Overlay - Dark background */
+.driver-overlay {
+  background-color: rgba(15, 16, 19, 0.30) !important; /* #0f1013 with 30% opacity - very light */
+  backdrop-filter: blur(0px) !important; /* No blur */
+}
+
+/* Popover - Main container */
+.driver-popover {
+  background: #ffffff !important;
+  border: 1px solid #e7e7e9 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+  padding: 24px !important;
+  max-width: 380px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* Popover Title */
+.driver-popover-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #0f1013 !important;
+  margin: 0 0 12px 0 !important;
+  line-height: 1.4 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Popover Description */
+.driver-popover-description {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #636466 !important;
+  line-height: 1.6 !important;
+  margin: 0 0 20px 0 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Progress Text */
+.driver-popover-progress-text {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #939395 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Footer - Buttons container */
+.driver-popover-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid #f1f1f2 !important;
+}
+
+/* Button Base Styles */
+.driver-popover-btn {
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  font-family: 'Inter', sans-serif !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border: 1px solid transparent !important;
+  outline: none !important;
+}
+
+/* Previous Button */
+.driver-popover-prev-btn {
+  background: transparent !important;
+  color: #636466 !important;
+  border: 1px solid #e7e7e9 !important;
+}
+
+.driver-popover-prev-btn:hover {
+  background: #f8f8f8 !important;
+  border-color: #c3c3c4 !important;
+  color: #0f1013 !important;
+}
+
+.driver-popover-prev-btn:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* Next Button */
+.driver-popover-next-btn {
+  background: #6172f3 !important;
+  color: #ffffff !important;
+  border: 1px solid #6172f3 !important;
+  box-shadow: none !important; /* Remove shadow that might cause double appearance */
+  text-shadow: none !important; /* Remove text shadow */
+}
+
+.driver-popover-next-btn:hover {
+  background: #4f5fd8 !important;
+  border-color: #4f5fd8 !important;
+  box-shadow: 0 2px 4px rgba(97, 114, 243, 0.2) !important; /* Subtle shadow only on hover */
+}
+
+/* Close Button */
+.driver-popover-close-btn {
+  position: absolute !important;
+  top: 20px !important;
+  right: 20px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #939395 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.driver-popover-close-btn:hover {
+  background: #f8f8f8 !important;
+  color: #0f1013 !important;
+}
+
+/* Highlighted Element - Make spotlight more visible */
+.driver-active-element {
+  outline: none !important; /* Remove default outline */
+  box-shadow: 0 0 0 5px #6172f3, 0 0 0 10px rgba(97, 114, 243, 0.3), 0 0 30px rgba(97, 114, 243, 0.4) !important; /* Triple ring: solid + glow + ambient */
+  border-radius: inherit !important; /* Inherit border radius from element */
+  transition: all 0.3s ease-out !important;
+  position: relative !important;
+  z-index: 10000 !important; /* Ensure element is above overlay */
+}
+
+/* Popover Arrow */
+.driver-popover-arrow {
+  display: none !important; /* Hide arrow for cleaner look */
+}
+
+/* Custom: Add subtle animation */
+.driver-popover {
+  animation: driverFadeIn 0.3s ease-out !important;
+}
+
+@keyframes driverFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .driver-popover {
+    max-width: calc(100vw - 40px) !important;
+    padding: 20px !important;
+  }
+  
+  .driver-popover-title {
+    font-size: 16px !important;
+  }
+  
+  .driver-popover-description {
+    font-size: 13px !important;
+  }
+}
+

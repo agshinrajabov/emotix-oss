@@ -1,0 +1,123 @@
+/* Design Tokens - Awwwards-Caliber Landing Page */
+/* Based on Constitution Section VII: Structured Chaos Philosophy */
+
+:root {
+  /* ========================================
+     CHROMATIC RESTRAINT - Color Palette
+     ======================================== */
+
+  /* Primary Palette */
+  --ink: #0a0a0b;         /* Primary text, maximum contrast */
+  --paper: #fafaf9;       /* Background, warm white */
+  --stone: #78716c;       /* Secondary text, captions */
+  --whisper: #e7e5e4;     /* Borders, dividers */
+
+  /* Accent System (Single Accent Color) */
+  --accent: #6172f3;      /* Emotix Blue - ONLY for CTAs and key highlights */
+  --accent-hover: #4f5ed9;
+  --accent-dim: rgba(97, 114, 243, 0.12); /* 12% opacity for backgrounds */
+
+  /* ========================================
+     TYPOGRAPHIC HIERARCHY AS ARCHITECTURE
+     Scale: Perfect Fourth (1.333 ratio)
+     Base: 18px
+     ======================================== */
+
+  --text-xs: 0.75rem;     /* 12px - Legal, metadata */
+  --text-sm: 0.875rem;    /* 14px - Captions */
+  --text-base: 1rem;      /* 16px - Body, readable */
+  --text-lg: 1.333rem;    /* 21px - Lead paragraphs */
+  --text-xl: 1.777rem;    /* 28px - Section intros */
+  --text-2xl: 2.369rem;   /* 38px - Section headers */
+  --text-3xl: 3.157rem;   /* 50px - Impact statements */
+  --text-4xl: 4.209rem;   /* 67px - Hero secondary */
+  --text-5xl: 5.61rem;    /* 90px - Hero primary */
+  --text-hero: clamp(4rem, 12vw, 9rem); /* Fluid hero */
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Letter Spacing (tightens as type scales up) */
+  --tracking-tight: -0.03em;
+  --tracking-tighter: -0.05em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+
+  /* Line Heights (contracts as type scales up) */
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ========================================
+     SPATIAL RHYTHM - Spacing Scale
+     Base: 8px
+     ======================================== */
+
+  --space-1: 0.25rem;     /* 4px */
+  --space-2: 0.5rem;      /* 8px */
+  --space-3: 0.75rem;     /* 12px */
+  --space-4: 1rem;        /* 16px */
+  --space-5: 1.25rem;     /* 20px */
+  --space-6: 1.5rem;      /* 24px */
+  --space-8: 2rem;        /* 32px */
+  --space-10: 2.5rem;     /* 40px */
+  --space-12: 3rem;       /* 48px */
+  --space-16: 4rem;       /* 64px */
+  --space-20: 5rem;       /* 80px */
+  --space-24: 6rem;       /* 96px */
+  --space-32: 8rem;       /* 128px */
+  --space-48: 12rem;      /* 192px */
+
+  /* Container */
+  --container-max: 1440px;
+  --container-padding: 5%; /* 72px at 1440px */
+  --container-padding-mobile: 24px;
+
+  /* ========================================
+     MOTION AS MEANING - Animation
+     ======================================== */
+
+  /* Primary curve - use for 90% of animations */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Durations */
+  --duration-fast: 0.2s;
+  --duration-normal: 0.4s;
+  --duration-slow: 0.6s;
+  --duration-slower: 0.8s;
+
+  /* ========================================
+     BORDERS & SHADOWS
+     ======================================== */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Subtle shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* ========================================
+     FOCUS STYLES (Accessibility)
+     ======================================== */
+
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  --focus-ring-inset: inset 0 0 0 2px var(--accent);
+}
+
+/* Dark mode for inverted sections */
+[data-theme="dark"] {
+  --ink: #fafaf9;
+  --paper: #0a0a0b;
+  --stone: #a8a29e;
+  --whisper: #292524;
+}

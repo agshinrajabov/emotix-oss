@@ -1,0 +1,178 @@
+.controlPanel {
+    display: flex;
+    gap: 8px;
+    background: rgba(31, 41, 55, 0.95);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+.controlButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.controlButton span {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .controlButton span {
+        display: inline;
+    }
+}
+
+/* Resume/Start Button */
+.resumeButton {
+    background: var(--accent);
+    color: #fff;
+}
+
+.resumeButton:hover {
+    background: var(--accent-hover);
+}
+
+/* Pause Button */
+.pauseButton {
+    background: var(--warning);
+    color: #fff;
+}
+
+.pauseButton:hover {
+    background: var(--warning-dark);
+}
+
+/* Stop Button */
+.stopButton {
+    background: var(--error);
+    color: #fff;
+}
+
+.stopButton:hover {
+    background: var(--error);
+}
+
+/* Restart Button */
+.restartButton {
+    background: var(--info);
+    color: #fff;
+}
+
+.restartButton:hover {
+    background: var(--info);
+}
+
+/* Save Button */
+.saveButton {
+    background: #6366f1;
+    color: #fff;
+}
+
+.saveButton:hover {
+    background: #4f46e5;
+}
+
+/* Feedback Modal */
+.feedbackOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.feedbackModal {
+    background: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.feedbackModal h3 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.feedbackModal p {
+    color: var(--stone);
+    font-size: 14px;
+    margin: 0 0 16px 0;
+}
+
+.feedbackInput {
+    width: 100%;
+    background: var(--stone);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-size: 14px;
+    resize: none;
+    margin-bottom: 16px;
+}
+
+.feedbackInput::placeholder {
+    color: var(--stone);
+}
+
+.feedbackInput:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.feedbackActions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.cancelButton {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--stone);
+    border-radius: 8px;
+    color: var(--stone);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cancelButton:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.confirmButton {
+    padding: 10px 20px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.confirmButton:hover {
+    background: var(--accent-hover);
+}

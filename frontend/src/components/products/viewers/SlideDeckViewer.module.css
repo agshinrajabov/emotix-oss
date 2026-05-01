@@ -1,0 +1,279 @@
+/* SlideDeckViewer.module.css - Emotix Design System */
+
+.container {
+    width: 100%;
+    background-color: var(--surface-pure);
+    border: 2px solid var(--stroke-secondary);
+    border-radius: var(--radius-12);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.containerFullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    border-radius: 0;
+    border: none;
+}
+
+/* Header */
+.header {
+    padding: 12px 20px;
+    background-color: var(--surface-lv1);
+    border-bottom: 1px solid var(--stroke-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.slideCounter {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actionBtn {
+    padding: 8px;
+    border-radius: var(--radius-8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--stroke-secondary);
+    background-color: var(--surface-pure);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actionBtn:hover {
+    background-color: var(--surface-lv1);
+    border-color: var(--blue-primary-500);
+    color: var(--blue-primary-500);
+}
+
+.actionBtnActive {
+    background-color: var(--blue-primary-100);
+    border-color: var(--blue-primary-500);
+    color: var(--blue-primary-500);
+}
+
+/* Main Stage */
+.stage {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+.stageFullscreen {
+    height: calc(100vh - 150px);
+}
+
+/* Slide Display */
+.slideContainer {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background-color: var(--surface-lv1);
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    background-color: var(--surface-pure);
+    border-radius: var(--radius-12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Slide Layouts */
+.slideTitle {
+    text-align: center;
+}
+
+.slideTitle h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+}
+
+.slideTitle p {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.slideContent h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 24px 0;
+}
+
+.slideBullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.slideBullets li {
+    font-size: 18px;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+}
+
+.slideBullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--blue-primary-500);
+    border-radius: 50%;
+}
+
+/* Navigation Arrows */
+.navArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--surface-pure);
+    border: 1px solid var(--stroke-secondary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+}
+
+.navArrow:hover {
+    background-color: var(--blue-primary-500);
+    border-color: var(--blue-primary-500);
+    color: var(--text-white);
+}
+
+.navArrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.navArrowLeft {
+    left: 20px;
+}
+
+.navArrowRight {
+    right: 20px;
+}
+
+/* Thumbnail Strip */
+.thumbnails {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: var(--surface-pure);
+    border-top: 1px solid var(--stroke-secondary);
+    overflow-x: auto;
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 80px;
+    height: 45px;
+    border-radius: var(--radius-4);
+    background-color: var(--surface-lv1);
+    border: 2px solid var(--stroke-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.thumbnail:hover {
+    border-color: var(--blue-primary-500);
+}
+
+.thumbnailActive {
+    border-color: var(--blue-primary-500);
+    background-color: var(--blue-primary-100);
+    color: var(--blue-primary-500);
+    font-weight: 600;
+}
+
+/* Speaker Notes */
+.notesPanel {
+    padding: 16px 20px;
+    background-color: var(--surface-lv1);
+    border-top: 1px solid var(--stroke-secondary);
+}
+
+.notesHeader {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+}
+
+.notesContent {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* Keyboard Hint */
+.keyboardHint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    background-color: var(--surface-pure);
+    padding: 6px 12px;
+    border-radius: var(--radius-4);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.keyboardHint kbd {
+    padding: 2px 6px;
+    background-color: var(--surface-lv1);
+    border: 1px solid var(--stroke-secondary);
+    border-radius: 3px;
+    font-family: inherit;
+    margin: 0 4px;
+}

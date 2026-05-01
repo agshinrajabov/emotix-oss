@@ -1,0 +1,254 @@
+.agentNode {
+    min-width: 280px;
+    background: var(--paper);
+    border: 2px solid var(--whisper);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.agentNode:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-color: var(--whisper);
+}
+
+.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(97, 114, 243, 0.15);
+}
+
+/* Status variations - lighter backgrounds */
+.status-running {
+    border-color: var(--info);
+    background: linear-gradient(135deg, var(--info-bg) 0%, var(--paper) 100%);
+}
+
+.status-completed {
+    border-color: var(--success);
+    background: linear-gradient(135deg, var(--success-bg) 0%, var(--paper) 100%);
+}
+
+.status-failed {
+    border-color: var(--error);
+    background: linear-gradient(135deg, var(--error-bg) 0%, var(--paper) 100%);
+}
+
+.status-waiting,
+.status-pending {
+    border-color: var(--whisper);
+    background: var(--paper);
+    opacity: 0.9;
+}
+
+.checkpoint {
+    border-style: dashed;
+    border-color: var(--warning);
+    background: var(--warning-bg);
+}
+
+/* Status Badge */
+.statusBadge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+    margin-bottom: 10px;
+}
+
+.spinnerIcon {
+    color: var(--info);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.completedIcon {
+    color: var(--success);
+}
+
+.waitingIcon {
+    color: var(--stone);
+}
+
+.failedIcon {
+    color: var(--error);
+}
+
+.defaultIcon {
+    color: var(--stone);
+}
+
+/* Agent Info */
+.agentInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.agentAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    /* Keeps original colors for avatar background */
+}
+
+.agentDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.agentName {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    /* Dark text */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agentRole {
+    font-size: 12px;
+    color: var(--stone);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Task Info */
+.taskInfo {
+    background: var(--paper);
+    border: 1px solid var(--paper);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.taskTitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--stone);
+    margin-bottom: 4px;
+}
+
+.toolHint {
+    font-size: 11px;
+    color: var(--stone);
+}
+
+/* Deliverables - with pulse animation when present */
+.deliverables {
+    font-size: 12px;
+    color: var(--success-dark);
+    padding: 4px 8px;
+    background: var(--success-bg);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.deliverables:hover {
+    background: var(--success-border);
+    transform: scale(1.02);
+}
+
+/* Pulse dot animation */
+.deliverablesDot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: relative;
+}
+
+.deliverablesDot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse-wave 2s ease-out infinite;
+}
+
+@keyframes pulse-wave {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    70% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Checkpoint Badge */
+.checkpointBadge {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--warning-dark);
+    /* Darker amber */
+    padding: 4px 8px;
+    background: var(--warning-bg);
+    border-radius: 4px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+/* Handles */
+.handleInput,
+.handleOutput {
+    width: 12px !important;
+    height: 12px !important;
+    background: var(--paper) !important;
+    border: 2px solid var(--stone) !important;
+}
+
+.handleInput {
+    left: -6px !important;
+}
+
+.handleOutput {
+    right: -6px !important;
+}
+
+.handleInput:hover,
+.handleOutput:hover {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+}

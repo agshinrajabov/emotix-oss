@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emotix — Launch Posts</title>
+<style>
+  :root {
+    --ink: #0a0a0b;
+    --paper: #fafaf9;
+    --stone: #78716c;
+    --whisper: #e7e5e4;
+    --accent: #6172f3;
+    --accent-dim: rgba(97, 114, 243, 0.08);
+    --code-bg: #f4f4f3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 0;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 32px;
+  }
+  header {
+    border-bottom: 1px solid var(--whisper);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .meta-tag::before {
+    content: "";
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  h1 .accent {
+    display: inline-block;
+    width: 14px; height: 14px;
+    background: var(--accent);
+    margin-left: 4px;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: var(--stone);
+    margin-top: 8px;
+  }
+  nav.toc {
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: 16px 24px;
+    margin-bottom: 48px;
+  }
+  nav.toc strong {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--stone);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  nav.toc ul { list-style: none; columns: 2; }
+  nav.toc li { margin-bottom: 4px; }
+  nav.toc a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    font-size: 14px;
+  }
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 48px 0 8px;
+    letter-spacing: -0.5px;
+    padding-top: 24px;
+    border-top: 1px solid var(--whisper);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  h2 .platform-tag {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--accent-dim);
+    padding: 4px 10px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 8px;
+    font-weight: 500;
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+    color: var(--stone);
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field-label {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--stone);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .post-block {
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 12px 0 24px;
+  }
+  .post-block pre {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: var(--accent); }
+  .copy-btn.copied { background: var(--accent); }
+  .meta-info {
+    font-size: 13px;
+    color: var(--stone);
+    margin: 8px 0 16px;
+    font-style: italic;
+  }
+  table.schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  table.schedule th, table.schedule td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--whisper);
+  }
+  table.schedule th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  table.schedule tr:hover { background: var(--accent-dim); }
+  .checklist {
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .checklist h3 {
+    color: var(--ink);
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .checklist ul { padding-left: 20px; margin-top: 12px; }
+  .checklist li { margin-bottom: 6px; font-size: 14px; }
+  .warning {
+    background: #fef9e7;
+    border-left: 3px solid #f5a623;
+    padding: 16px 24px;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--whisper);
+    text-align: center;
+    font-size: 12px;
+    color: var(--stone);
+    font-family: ui-monospace, monospace;
+    letter-spacing: 1px;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="meta-tag">EMOTIX · LAUNCH KIT</div>
+  <h1>EMOTIX<span class="accent"></span></h1>
+  <p class="subtitle">Open-source launch posts — copy, paste, ship.</p>
+</header>
+
+<nav class="toc">
+  <strong>Quick Navigation</strong>
+  <ul>
+    <li><a href="#schedule">Posting Schedule</a></li>
+    <li><a href="#prelaunch">Pre-Launch Checklist</a></li>
+    <li><a href="#hn">Hacker News</a></li>
+    <li><a href="#reddit-sideproject">Reddit · SideProject</a></li>
+    <li><a href="#reddit-saas">Reddit · SaaS</a></li>
+    <li><a href="#reddit-opensource">Reddit · opensource</a></li>
+    <li><a href="#twitter">Twitter / X Thread</a></li>
+    <li><a href="#whatsapp-long">WhatsApp · Long</a></li>
+    <li><a href="#whatsapp-short">WhatsApp · Short</a></li>
+  </ul>
+</nav>
+
+<h2 id="schedule">Posting Schedule</h2>
+<p class="meta-info">Don't blast everywhere at once. Stagger for max reach.</p>
+<table class="schedule">
+  <thead><tr><th>Day</th><th>Platform</th><th>Best time</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Day 0</td><td>Hacker News</td><td>10am–12pm UTC (Mon–Wed)</td><td>US east-coast morning, peak HN traffic</td></tr>
+    <tr><td>Day 0 (+4h)</td><td>Twitter/X thread</td><td>After HN gets early traction</td><td>Use HN points as social proof in pinned reply</td></tr>
+    <tr><td>Day 1</td><td>r/SideProject + WhatsApp</td><td>Anytime</td><td>Friendliest audiences</td></tr>
+    <tr><td>Day 2</td><td>r/SaaS + r/opensource</td><td>Tue–Thu morning</td><td>Reach business + tech crowds</td></tr>
+    <tr><td>Day 3+</td><td>IndieHackers post-mortem</td><td>Long-form, evergreen</td><td>Best lifetime value</td></tr>
+  </tbody>
+</table>
+
+<h2 id="prelaunch">Pre-Launch Checklist</h2>
+<div class="checklist">
+  <h3>Before posting anywhere</h3>
+  <ul>
+    <li>Flip GitHub repo to <strong>PUBLIC</strong> (Settings → Danger Zone)</li>
+    <li>Star your own repo (so visitors see ≥1 star)</li>
+    <li>Add topics: <code>ai</code>, <code>nextjs</code>, <code>typescript</code>, <code>multi-agent</code>, <code>market-research</code>, <code>open-source</code></li>
+    <li>Pin the repo to your GitHub profile</li>
+    <li>Enable secret scanning + push protection (Settings → Code security)</li>
+    <li>Test the README renders correctly on the public page</li>
+    <li>Have a coffee. You're shipping.</li>
+  </ul>
+</div>
+
+<div class="warning">
+  <strong>Don't</strong> post HN and Reddit at the same hour — Reddit moderators sometimes detect HN crossposts and downvote. Stagger by at least 24 hours.
+</div>
+
+<!-- ===================== HACKER NEWS ===================== -->
+<h2 id="hn">Hacker News <span class="platform-tag">Show HN</span></h2>
+<p class="meta-info">Submit at: news.ycombinator.com/submit · Audience: senior devs, founders, engineers · Tone: technical, honest, no hype</p>
+
+<div class="field">
+  <div class="field-label">Title (under 80 chars)</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="hn-title">COPY</button>
+    <pre id="hn-title">Show HN: Emotix – Open-source AI market research platform (didn't find PMF)</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">URL</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="hn-url">COPY</button>
+    <pre id="hn-url">https://github.com/agshinrajabov/emotix-oss</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">First Comment (post immediately after submitting)</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="hn-body">COPY</button>
+    <pre id="hn-body">I spent 6 months building Emotix — an AI market research platform with a multi-agent pipeline, 55 research tools, and real web search via SearXNG. Think Perplexity, but purpose-built for founders and product teams.
+
+The technical bit:
+- Multi-provider AI routing (Gemini → DeepSeek → OpenAI fallback)
+- 15+ structured card types (market sizing, personas, SWOT, wireframes, etc.)
+- Card normalization + Zod validation + quality scoring
+- WebSocket streaming, Stripe billing, full email automation
+- Self-hosted SearXNG to avoid API costs and hallucinations
+
+What didn't work: distribution. 425 signups, $0 MRR, near-zero email engagement after 6 months. The AI research space is brutal — Perplexity, ChatGPT with web, Gemini Pro all converge on this use case.
+
+Rather than let the code rot, I'm releasing it MIT. If anyone here can find a home for it (B2B API, vertical play, white-label for accelerators), the codebase is genuinely production-ready.
+
+The lesson I'm taking forward: building is the easy part. Distribution is everything. Wish I'd internalized that 6 months ago.
+
+Happy to answer questions about the multi-agent architecture, why I picked Gemini as primary, the SearXNG setup, or what I'd do differently.</pre>
+  </div>
+</div>
+
+<!-- ===================== REDDIT SIDEPROJECT ===================== -->
+<h2 id="reddit-sideproject">Reddit <span class="platform-tag">r/SideProject</span></h2>
+<p class="meta-info">Most receptive subreddit · Tone: vulnerable, journey-focused</p>
+
+<div class="field">
+  <div class="field-label">Title</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="rsp-title">COPY</button>
+    <pre id="rsp-title">I built an AI research platform for 6 months, got 0 paying customers, and just open-sourced everything (MIT)</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Body</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="rsp-body">COPY</button>
+    <pre id="rsp-body">6 months of full-time work. 425 users. $0 MRR. Time to call it.
+
+Rather than let the code rot, I open-sourced everything. MIT license. Take it if you want it.
+
+What it does: Ask any question about your market — competitors, sizing, user personas, pricing — get evidence-backed research cards in minutes. Multi-agent AI pipeline + real web search via SearXNG (not hallucinated data).
+
+What's included:
+- Backend (Express + TypeScript) with 55 AI research tools
+- Frontend (Next.js 14) with real-time chat and card rendering
+- Full superadmin panel
+- SEO-optimized landing page
+- Stripe billing + Resend email automation
+
+Why I'm sharing it instead of pivoting: the AI research space is brutally competitive. Perplexity, ChatGPT with web, Gemini Pro all do this. I built a better product for a specific niche, but couldn't get distribution.
+
+If you can find a way to monetize it — B2B API, white-label for VCs/accelerators, vertical focus — please do. I'd love to see something come out of this.
+
+Repo: https://github.com/agshinrajabov/emotix-oss
+
+Happy to AMA about what worked, what didn't, and what I'd do differently.</pre>
+  </div>
+</div>
+
+<!-- ===================== REDDIT SAAS ===================== -->
+<h2 id="reddit-saas">Reddit <span class="platform-tag">r/SaaS</span></h2>
+<p class="meta-info">Business-focused · Tone: lessons learned, ROI-aware</p>
+
+<div class="field">
+  <div class="field-label">Title</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="rsaas-title">COPY</button>
+    <pre id="rsaas-title">Open-sourced my AI SaaS after 6 months and 0 paying customers — what I learned</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Body</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="rsaas-body">COPY</button>
+    <pre id="rsaas-body">After 6 months and 425 signups, my AI market research SaaS hit $0 MRR with near-zero email engagement. Today I'm releasing the entire codebase MIT.
+
+The hard truth: the AI research space (Perplexity, ChatGPT, Gemini Pro) converges on this use case faster than I could carve out a niche. Building a better mousetrap doesn't matter when the existing mousetraps come pre-installed in everyone's browser.
+
+What I built:
+- Production-grade Express/Next.js platform
+- Multi-agent AI orchestration (Gemini primary, DeepSeek fallback, OpenAI for tools)
+- 55 research tools, 15+ structured card types
+- Stripe subscriptions live (Starter $29/mo, Pro $79/mo)
+- Resend-powered onboarding drip + transactional email
+- Self-hosted SearXNG for real web search
+
+What I'd do differently:
+1. Talk to 100 customers BEFORE writing code. I shipped 55 tools nobody asked for.
+2. Pick a vertical, not a horizontal. "Better Perplexity for founders" was too vague.
+3. Distribution channel first, product second. Should have built a Twitter audience or partnered with an accelerator before coding.
+
+If you want production-ready SaaS plumbing — auth, billing, email, admin panel, multi-AI routing — fork this and apply it to a problem people will pay for.
+
+Repo: https://github.com/agshinrajabov/emotix-oss
+
+Happy to AMA about pricing, conversion rates, or what I'd do on the next attempt.</pre>
+  </div>
+</div>
+
+<!-- ===================== REDDIT OPENSOURCE ===================== -->
+<h2 id="reddit-opensource">Reddit <span class="platform-tag">r/opensource</span></h2>
+<p class="meta-info">Code-focused · Tone: technical, MIT, lead with the engineering</p>
+
+<div class="field">
+  <div class="field-label">Title</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="ros-title">COPY</button>
+    <pre id="ros-title">Released a 6-month production AI platform under MIT — multi-agent pipeline + real web search</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Body</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="ros-body">COPY</button>
+    <pre id="ros-body">Just MIT-licensed Emotix — an AI market research platform built solo over 6 months and previously deployed in production.
+
+Architecture highlights:
+- Multi-agent orchestration with provider-level fallback (Gemini → DeepSeek → OpenAI)
+- Self-hosted SearXNG for real web search (no API costs, no hallucinations)
+- 55 specialized research tools (competitor analysis, market sizing, personas, SWOT, wireframes, GTM, pricing)
+- Card normalization + Zod schema validation + quality scoring + dedup
+- WebSocket streaming for real-time chat
+- TypeORM + Bull queues, Redis caching
+- Sentry error tracking, Winston structured logging
+
+Stack: TypeScript 5, Node.js 20+, Express, Next.js 14, React 18, PostgreSQL 15, Redis 7.
+
+Includes the full monorepo: backend + frontend + admin panel + landing page (Cloudflare Pages-ready).
+
+Released because I couldn't find product-market fit. The code itself is solid and might be useful as a reference for multi-agent AI systems, or as a starting point for someone with a better distribution angle.
+
+Repo: https://github.com/agshinrajabov/emotix-oss
+
+Code review and forks welcome.</pre>
+  </div>
+</div>
+
+<!-- ===================== TWITTER ===================== -->
+<h2 id="twitter">Twitter / X <span class="platform-tag">7-tweet thread</span></h2>
+<p class="meta-info">Build-in-public crowd · Tone: punchy, hooks, screenshot-friendly</p>
+
+<div class="field">
+  <div class="field-label">Tweet 1 (the hook)</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw1">COPY</button>
+    <pre id="tw1">I spent 6 months building Emotix — an AI market research platform.
+
+425 users. $0 MRR. 0% email engagement.
+
+Today I'm open-sourcing the whole thing. MIT license.
+
+Here's what I built and what I learned 🧵</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 2</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw2">COPY</button>
+    <pre id="tw2">2/ The product:
+- Multi-agent pipeline with 55 research tools
+- Real web search via self-hosted SearXNG
+- 15+ structured card types (market data, personas, SWOT, wireframes)
+- Stripe billing, email automation, full admin panel
+- Production-deployed for 6 months
+
+Technically? It works.</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 3</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw3">COPY</button>
+    <pre id="tw3">3/ The problem? Distribution.
+
+The AI research space has Perplexity, ChatGPT with web, Gemini Pro — all converging on the same use case.
+
+I built a better product for a specific niche. Could not find that niche.
+
+Going head-to-head with $200B incumbents from a Hetzner box was naive.</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 4</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw4">COPY</button>
+    <pre id="tw4">4/ The lesson I'm taking into my next project:
+
+Building is the easy part.
+Distribution is everything.
+
+I should have spent month 1 talking to 100 founders before writing a line of code. Instead I shipped 55 research tools nobody asked for.</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 5</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw5">COPY</button>
+    <pre id="tw5">5/ Rather than let the code rot:
+
+🟢 Open-sourced under MIT
+🟢 425-user list comes with the codebase
+🟢 Domain + brand assets included if anyone wants to acquire
+🟢 30 days of post-handoff support if you take it on
+
+Maybe someone with distribution can find PMF where I couldn't.</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 6</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw6">COPY</button>
+    <pre id="tw6">6/ Repo: github.com/agshinrajabov/emotix-oss
+
+Use cases that might work better than mine:
+• B2B research API for other SaaS
+• White-label for accelerators / VCs
+• Vertical focus (healthtech, fintech, real estate)
+• Strip the multi-agent engine for something else entirely
+
+If you fork it, tell me what you build.</pre>
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-label">Tweet 7 (closer)</div>
+  <div class="post-block">
+    <button class="copy-btn" data-copy="tw7">COPY</button>
+    <pre id="tw7">7/ Onto the next one.
+
+If you've got an idea for a product, my one piece of advice:
+
+Talk to 100 customers BEFORE you write code.
+
+I'm setting that as rule #1 for whatever I build next.
+
+(And yes, I'll #buildinpublic this time too.)</pre>
+  </div>
+</div>
+
+<!-- ===================== WHATSAPP LONG ===================== -->
+<h2 id="whatsapp-long">WhatsApp <span class="platform-tag">Long version</span></h2>
+<p class="meta-info">For startup/founder communities · Personal but informative</p>
+
+<div class="post-block">
+  <button class="copy-btn" data-copy="wa-long">COPY</button>
+  <pre id="wa-long">Hey everyone 👋
+
+Quick share — I just open-sourced Emotix, the AI research platform I've been building solo for 6 months.
+
+Story: 425 users, 0 paying, couldn't find product-market fit in a market where Perplexity and ChatGPT exist. Rather than abandon it, I'm releasing the whole codebase MIT.
+
+If you know a founder who'd find use of:
+• A working AI research platform with multi-agent pipeline
+• Stripe billing already integrated
+• 55 research tools (competitor analysis, market sizing, personas, SWOT)
+• Self-hosted web search via SearXNG
+• Full admin panel + landing page + blog CMS
+
+…or if you want to see real Next.js + Express + TypeScript production code, the repo is here:
+
+👉 github.com/agshinrajabov/emotix-oss
+
+Stars and forks appreciated. Onto the next thing 🚀
+
+(Lessons learned: distribution > building. Will be talking to 100 customers before writing a single line of code on the next one.)</pre>
+</div>
+
+<!-- ===================== WHATSAPP SHORT ===================== -->
+<h2 id="whatsapp-short">WhatsApp <span class="platform-tag">Short version</span></h2>
+<p class="meta-info">For brevity-loving groups, or as a follow-up message</p>
+
+<div class="post-block">
+  <button class="copy-btn" data-copy="wa-short">COPY</button>
+  <pre id="wa-short">Just open-sourced Emotix — my 6-month AI research project. 425 users, no PMF, releasing the code MIT 🤝
+
+If you want to see production-ready Next.js + multi-agent AI code, or know someone who could find a home for it:
+
+github.com/agshinrajabov/emotix-oss
+
+Onto the next one. Hard lesson: distribution > building 💪</pre>
+</div>
+
+<footer>
+  EMOTIX · LAUNCH KIT · MIT LICENSE
+</footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy');
+      const text = document.getElementById(targetId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'COPIED ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

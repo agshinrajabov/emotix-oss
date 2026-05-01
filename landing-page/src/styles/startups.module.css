@@ -1,0 +1,494 @@
+/* Startups Application Page Styles */
+
+/* ========================================
+   PAGE SHELL
+   ======================================== */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   MINIMAL HEADER
+   ======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--whisper);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--container-padding-mobile);
+}
+
+@media (min-width: 1024px) {
+  .headerInner {
+    padding: var(--space-4) var(--container-padding);
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.logo:hover {
+  color: var(--accent);
+}
+
+.logoMark {
+  width: 24px;
+  height: 24px;
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-12) var(--container-padding-mobile) var(--space-24);
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: var(--space-16) var(--space-8) var(--space-24);
+    align-items: center;
+  }
+}
+
+/* ========================================
+   FORM CARD
+   ======================================== */
+
+.formCard {
+  width: 100%;
+  max-width: 600px;
+}
+
+.formHeader {
+  margin-bottom: var(--space-8);
+}
+
+.formTitle {
+  font-size: clamp(1.777rem, 4vw, 2.369rem);
+  font-weight: var(--font-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-3);
+}
+
+.formSubtitle {
+  font-size: var(--text-base);
+  color: var(--stone);
+  line-height: var(--leading-relaxed);
+}
+
+/* ========================================
+   PROGRESS INDICATOR
+   ======================================== */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.progressStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.progressDot {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  border: 1.5px solid var(--whisper);
+  background-color: var(--paper);
+  color: var(--stone);
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  flex-shrink: 0;
+}
+
+.progressDotActive {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.progressDotDone {
+  background-color: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.progressLabel {
+  font-size: var(--text-sm);
+  color: var(--stone);
+  white-space: nowrap;
+}
+
+.progressLabelActive {
+  color: var(--ink);
+  font-weight: var(--font-medium);
+}
+
+.progressConnector {
+  flex: 1;
+  height: 1px;
+  background-color: var(--whisper);
+  min-width: var(--space-4);
+}
+
+.progressConnectorDone {
+  background-color: var(--accent);
+  opacity: 0.4;
+}
+
+/* ========================================
+   STEP LABEL BELOW PROGRESS
+   ======================================== */
+
+.stepLabel {
+  font-size: var(--text-xs);
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-6);
+}
+
+/* ========================================
+   FORM FIELDS
+   ======================================== */
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.labelOptional {
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  color: var(--stone);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--whisper);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--stone);
+  opacity: 0.7;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.input:hover:not(:focus),
+.select:hover:not(:focus),
+.textarea:hover:not(:focus) {
+  border-color: #c9c7c5;
+}
+
+/* Select wrapper for custom arrow */
+.selectWrapper {
+  position: relative;
+}
+
+.selectWrapper::after {
+  content: '';
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--stone);
+  pointer-events: none;
+}
+
+.selectWrapper .select {
+  padding-right: calc(var(--space-4) + var(--space-6));
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--stone);
+  margin-top: var(--space-1);
+  line-height: var(--leading-normal);
+}
+
+/* Honeypot field — visually hidden, trap for bots */
+.honeyField {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  tab-index: -1;
+}
+
+/* ========================================
+   INLINE MESSAGES (error / duplicate)
+   ======================================== */
+
+.inlineMessage {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-6);
+}
+
+.inlineMessageError {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #dc2626;
+}
+
+.inlineMessageDuplicate {
+  background-color: rgba(97, 114, 243, 0.08);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.actionsEnd {
+  justify-content: flex-end;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 48px;
+  padding: 0 var(--space-8);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+  white-space: nowrap;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btnPrimary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnBack {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 48px;
+  padding: 0 var(--space-4);
+  background-color: transparent;
+  color: var(--stone);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.btnBack:hover {
+  color: var(--ink);
+}
+
+/* ========================================
+   SUCCESS SCREEN
+   ======================================== */
+
+.successScreen {
+  text-align: center;
+  padding: var(--space-12) 0;
+}
+
+.successIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-6);
+}
+
+.successIconInner {
+  color: var(--accent);
+  font-size: var(--text-xl);
+  line-height: 1;
+  font-weight: var(--font-bold);
+}
+
+.successTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  margin-bottom: var(--space-3);
+}
+
+.successMessage {
+  font-size: var(--text-base);
+  color: var(--stone);
+  line-height: var(--leading-relaxed);
+  max-width: 440px;
+  margin: 0 auto var(--space-8);
+}
+
+.successBack {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.successBack:hover {
+  color: var(--accent-hover);
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+   ======================================== */
+
+@media (max-width: 640px) {
+  .formTitle {
+    font-size: var(--text-xl);
+  }
+
+  .progress {
+    gap: var(--space-1);
+  }
+
+  .progressDot {
+    width: 28px;
+    height: 28px;
+    font-size: var(--text-xs);
+  }
+
+  .progressLabel {
+    display: none;
+  }
+
+  .progressLabelActive {
+    display: block;
+  }
+
+  .btnPrimary {
+    flex: 1;
+    padding: 0 var(--space-4);
+  }
+
+  .actions {
+    flex-direction: row;
+  }
+}

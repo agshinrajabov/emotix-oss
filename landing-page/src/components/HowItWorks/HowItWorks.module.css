@@ -1,0 +1,36 @@
+.section {
+  padding: var(--space-24) 0;
+  background-color: var(--paper);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-32) 0;
+  }
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-mobile);
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--container-padding);
+  }
+}
+
+/* Vertical timeline layout */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 640px;
+}
+
+@media (min-width: 1024px) {
+  .timeline {
+    max-width: 720px;
+  }
+}

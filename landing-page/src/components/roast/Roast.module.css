@@ -1,0 +1,484 @@
+/* Roast My Startup — Component Styles */
+/* Score colors are used inline via getScoreColor() in components */
+
+/* --- Form --- */
+.form {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: var(--space-3, 12px);
+  align-items: stretch;
+}
+
+.urlInput {
+  flex: 1;
+  padding: var(--space-4, 16px) var(--space-6, 24px);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--text-base, 16px);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--whisper);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.urlInput:focus {
+  border-color: var(--accent);
+}
+
+.urlInput::placeholder {
+  color: var(--stone);
+}
+
+.urlInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitButton {
+  padding: var(--space-4, 16px) var(--space-8, 32px);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--text-base, 16px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--paper);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.errorText {
+  margin-top: var(--space-3, 12px);
+  font-size: var(--text-sm, 14px);
+  color: var(--score-low);
+  text-align: center;
+}
+
+/* --- Loading --- */
+.loadingContainer {
+  text-align: center;
+  padding: var(--space-16, 64px) 0;
+}
+
+.progressBar {
+  width: 100%;
+  max-width: 400px;
+  height: 4px;
+  background: var(--whisper);
+  border-radius: 2px;
+  margin: 0 auto var(--space-8, 32px);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.loadingMessage {
+  font-size: var(--text-lg, 21px);
+  color: var(--stone);
+  min-height: 2em;
+}
+
+/* --- Result Container --- */
+.resultContainer {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* --- Screenshot --- */
+.screenshotWrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--whisper);
+  margin-bottom: var(--space-12, 48px);
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Score --- */
+.scoreSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4, 16px);
+  margin-bottom: var(--space-8, 32px);
+}
+
+.scoreCircle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.scoreNumber {
+  font-size: 3.5rem;
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.scoreMax {
+  font-size: var(--text-lg, 21px);
+  color: var(--stone);
+  font-weight: var(--font-normal, 400);
+}
+
+.scoreLabel {
+  font-size: var(--text-xl, 28px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--ink);
+}
+
+/* --- Verdict --- */
+.verdict {
+  font-size: var(--text-xl, 28px);
+  font-weight: var(--font-medium, 500);
+  color: var(--ink);
+  text-align: center;
+  font-style: italic;
+  margin-bottom: var(--space-8, 32px);
+  line-height: var(--leading-snug, 1.25);
+  padding: 0 var(--space-4, 16px);
+}
+
+/* --- Lighthouse Badges --- */
+.lighthouseBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  margin-bottom: var(--space-12, 48px);
+}
+
+.lighthouseBadge {
+  font-size: var(--text-xs, 12px);
+  color: var(--stone);
+  background: var(--accent-dim);
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  border-radius: 999px;
+  font-weight: var(--font-medium, 500);
+}
+
+/* --- Categories --- */
+.categoriesSection {
+  margin-bottom: var(--space-12, 48px);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl, 28px);
+  font-weight: var(--font-bold, 700);
+  color: var(--ink);
+  margin-bottom: var(--space-6, 24px);
+  letter-spacing: -0.02em;
+}
+
+.category {
+  margin-bottom: var(--space-6, 24px);
+  padding-bottom: var(--space-6, 24px);
+  border-bottom: 1px solid var(--whisper);
+}
+
+.category:last-child {
+  border-bottom: none;
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2, 8px);
+}
+
+.categoryName {
+  font-size: var(--text-base, 16px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.categoryScore {
+  font-size: var(--text-lg, 21px);
+  font-weight: var(--font-bold, 700);
+}
+
+.scoreBarTrack {
+  height: 6px;
+  background: var(--whisper);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: var(--space-3, 12px);
+}
+
+.scoreBarFill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.categoryComment {
+  font-size: var(--text-sm, 14px);
+  color: var(--stone);
+  line-height: var(--leading-relaxed, 1.7);
+}
+
+/* --- Fixes --- */
+.fixesSection {
+  margin-bottom: var(--space-12, 48px);
+}
+
+.fixesList {
+  list-style: none;
+  counter-reset: fixes;
+  padding: 0;
+}
+
+.fixItem {
+  counter-increment: fixes;
+  font-size: var(--text-base, 16px);
+  color: var(--ink);
+  padding: var(--space-4, 16px) 0;
+  padding-left: var(--space-8, 32px);
+  position: relative;
+  border-bottom: 1px solid var(--whisper);
+  line-height: var(--leading-normal, 1.5);
+}
+
+.fixItem::before {
+  content: counter(fixes);
+  position: absolute;
+  left: 0;
+  font-weight: var(--font-bold, 700);
+  color: var(--accent);
+  font-size: var(--text-lg, 21px);
+}
+
+/* --- Share --- */
+.shareCard {
+  text-align: center;
+  padding: var(--space-8, 32px) 0;
+  margin-bottom: var(--space-8, 32px);
+  border-top: 1px solid var(--whisper);
+}
+
+.shareTitle {
+  font-size: var(--text-base, 16px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--ink);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.shareButtons {
+  display: flex;
+  gap: var(--space-3, 12px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.shareButton {
+  padding: var(--space-3, 12px) var(--space-6, 24px);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--text-sm, 14px);
+  font-weight: var(--font-medium, 500);
+  color: var(--paper);
+  background: var(--ink);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+
+.shareButton:hover {
+  opacity: 0.85;
+}
+
+/* --- Upsell --- */
+.upsell {
+  text-align: center;
+  padding: var(--space-16, 64px) 0 var(--space-8, 32px);
+}
+
+.upsellDivider {
+  width: 48px;
+  height: 2px;
+  background: var(--whisper);
+  margin: 0 auto var(--space-8, 32px);
+}
+
+.upsellHeading {
+  font-size: var(--text-2xl, 38px);
+  font-weight: var(--font-bold, 700);
+  color: var(--ink);
+  line-height: var(--leading-tight, 1.1);
+  margin-bottom: var(--space-4, 16px);
+  letter-spacing: -0.02em;
+}
+
+.upsellText {
+  font-size: var(--text-base, 16px);
+  color: var(--stone);
+  max-width: 480px;
+  margin: 0 auto var(--space-8, 32px);
+  line-height: var(--leading-relaxed, 1.7);
+}
+
+.upsellCta {
+  display: inline-block;
+  padding: var(--space-4, 16px) var(--space-8, 32px);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--text-base, 16px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--paper);
+  background: var(--accent);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.upsellCta:hover {
+  background: var(--accent-hover);
+}
+
+.upsellBlock {
+  margin-top: var(--space-6, 24px);
+}
+
+.upsellLabel {
+  font-size: var(--text-sm, 14px);
+  color: var(--stone);
+  margin-bottom: var(--space-3, 12px);
+}
+
+/* --- Error States --- */
+.errorContainer {
+  text-align: center;
+  padding: var(--space-16, 64px) 0;
+}
+
+.errorMessage {
+  font-size: var(--text-xl, 28px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--ink);
+  margin-bottom: var(--space-4, 16px);
+}
+
+.errorDetail {
+  font-size: var(--text-base, 16px);
+  color: var(--stone);
+  margin-bottom: var(--space-8, 32px);
+}
+
+.countdown {
+  font-size: var(--text-sm, 14px);
+  color: var(--stone);
+  margin-bottom: var(--space-6, 24px);
+}
+
+/* --- Page Layout --- */
+.pageContainer {
+  min-height: 100vh;
+  padding: var(--space-32, 128px) var(--space-6, 24px) var(--space-16, 64px);
+}
+
+.heroSection {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto var(--space-12, 48px);
+}
+
+.pageTitle {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: var(--font-bold, 700);
+  color: var(--ink);
+  line-height: var(--leading-none, 1);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-6, 24px);
+}
+
+.pageSubtitle {
+  font-size: var(--text-lg, 21px);
+  color: var(--stone);
+  line-height: var(--leading-relaxed, 1.7);
+  max-width: 520px;
+  margin: 0 auto var(--space-12, 48px);
+}
+
+.counter {
+  font-size: var(--text-sm, 14px);
+  color: var(--stone);
+  margin-top: var(--space-6, 24px);
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: var(--space-8, 32px);
+  font-size: var(--text-base, 16px);
+  color: var(--accent);
+  font-weight: var(--font-medium, 500);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .inputWrapper {
+    flex-direction: column;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+
+  .scoreCircle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .scoreNumber {
+    font-size: 2.5rem;
+  }
+
+  .verdict {
+    font-size: var(--text-lg, 21px);
+  }
+
+  .upsellHeading {
+    font-size: var(--text-xl, 28px);
+  }
+
+  .pageContainer {
+    padding-top: var(--space-24, 96px);
+  }
+}

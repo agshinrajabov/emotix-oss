@@ -1,0 +1,157 @@
+/* Design Tokens - Emotix Unified Design System */
+/* Single source of truth for all visual properties */
+/* Shared with frontend for consistency across the platform */
+
+:root {
+   /* ========================================
+     COLORS — Chromatic Restraint
+     ======================================== */
+
+   /* Primary Palette */
+   --ink: #0a0a0b;
+   --paper: #fafaf9;
+   --stone: #78716c;
+   --whisper: #e7e5e4;
+
+   /* Accent System */
+   --accent: #6172f3;
+   --accent-hover: #4f5ed9;
+   --accent-dim: rgba(97, 114, 243, 0.12);
+
+   /* Status (Semantic) */
+   --success: #10b981;
+   --success-bg: #ecfdf5;
+   --success-border: #a7f3d0;
+   --success-dark: #059669;
+   --error: #ef4444;
+   --error-bg: #fef2f2;
+   --error-border: #fecaca;
+   --warning: #f59e0b;
+   --warning-bg: #fffbeb;
+   --warning-border: #fde68a;
+   --warning-dark: #92400e;
+   --info: #3b82f6;
+   --info-bg: #eff6ff;
+   --info-border: #bfdbfe;
+
+   /* Semantic Backgrounds */
+   --accent-bg: #f8f9ff;
+   --accent-border: rgba(97, 114, 243, 0.2);
+   --backdrop: rgba(0, 0, 0, 0.2);
+
+   /* ========================================
+     TYPOGRAPHY — Perfect Fourth (1.333)
+     ======================================== */
+
+   --text-xs: 0.75rem;
+   --text-sm: 0.875rem;
+   --text-base: 1rem;
+   --text-lg: 1.333rem;
+   --text-xl: 1.777rem;
+   --text-2xl: 2.369rem;
+   --text-3xl: 3.157rem;
+   --text-4xl: 4.209rem;
+   --text-5xl: 5.61rem;
+   --text-hero: clamp(4rem, 12vw, 9rem);
+
+   /* Font Weights */
+   --font-normal: 400;
+   --font-medium: 500;
+   --font-semibold: 600;
+   --font-bold: 700;
+
+   /* Letter Spacing */
+   --tracking-tight: -0.03em;
+   --tracking-tighter: -0.05em;
+   --tracking-normal: 0;
+   --tracking-wide: 0.025em;
+
+   /* Line Heights */
+   --leading-none: 1;
+   --leading-tight: 1.1;
+   --leading-snug: 1.25;
+   --leading-normal: 1.5;
+   --leading-relaxed: 1.7;
+
+   /* ========================================
+     SPACING — 8px Base Unit
+     ======================================== */
+
+   --space-0-5: 0.125rem;
+   --space-1: 0.25rem;
+   --space-1-5: 0.375rem;
+   --space-2: 0.5rem;
+   --space-2-5: 0.625rem;
+   --space-3: 0.75rem;
+   --space-3-5: 0.875rem;
+   --space-4: 1rem;
+   --space-4-5: 1.125rem;
+   --space-5: 1.25rem;
+   --space-6: 1.5rem;
+   --space-8: 2rem;
+   --space-10: 2.5rem;
+   --space-12: 3rem;
+   --space-16: 4rem;
+   --space-20: 5rem;
+   --space-24: 6rem;
+   --space-32: 8rem;
+   --space-48: 12rem;
+
+   /* Layout */
+   --container-max: 1440px;
+   --container-padding: 5%;
+   --container-padding-mobile: 24px;
+
+   /* ========================================
+     BORDERS & SHADOWS
+     ======================================== */
+
+   --radius-sm: 4px;
+   --radius-md: 8px;
+   --radius-lg: 12px;
+   --radius-xl: 16px;
+   --radius-full: 9999px;
+
+   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+   --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.06);
+   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+   /* ========================================
+     MOTION
+     ======================================== */
+
+   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+   --duration-fast: 0.2s;
+   --duration-normal: 0.4s;
+   --duration-slow: 0.6s;
+   --duration-slower: 0.8s;
+
+   /* ========================================
+     FOCUS (Accessibility)
+     ======================================== */
+
+   --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+   --focus-ring-inset: inset 0 0 0 2px var(--accent);
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+   --ink: #fafaf9;
+   --paper: #0a0a0b;
+   --stone: #a8a29e;
+   --whisper: #292524;
+   --accent-dim: rgba(97, 114, 243, 0.20);
+   --success-bg: rgba(16, 185, 129, 0.1);
+   --success-border: rgba(16, 185, 129, 0.25);
+   --success-dark: #34d399;
+   --error-bg: rgba(239, 68, 68, 0.1);
+   --error-border: rgba(239, 68, 68, 0.2);
+   --warning-bg: rgba(245, 158, 11, 0.1);
+   --warning-border: rgba(245, 158, 11, 0.25);
+   --warning-dark: #fbbf24;
+   --info-bg: rgba(59, 130, 246, 0.1);
+   --info-border: rgba(59, 130, 246, 0.25);
+   --accent-bg: rgba(97, 114, 243, 0.08);
+   --accent-border: rgba(97, 114, 243, 0.25);
+   --backdrop: rgba(0, 0, 0, 0.5);
+}

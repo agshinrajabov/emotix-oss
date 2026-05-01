@@ -1,0 +1,30 @@
+{
+  "name": "emotix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source AI market research platform — multi-agent pipeline with real web search",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "superadmin",
+    "landing-page"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:superadmin": "npm run dev -w superadmin",
+    "dev:landing": "npm run dev -w landing-page",
+    "build:backend": "npm run build -w backend",
+    "build:frontend": "npm run build -w frontend",
+    "build:superadmin": "npm run build -w superadmin",
+    "build:landing": "npm run build -w landing-page",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

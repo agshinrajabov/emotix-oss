@@ -1,0 +1,43 @@
+version: "3.8"
+
+# Emotix infrastructure services (PostgreSQL, Redis, SearXNG)
+# App services (backend, frontend, superadmin) run via npm — see README.md
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: emotix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: emotix
+      POSTGRES_PASSWORD: emotix
+      POSTGRES_DB: emotix
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: emotix-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: emotix-searxng
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    environment:
+      - INSTANCE_NAME=emotix-search
+      - BASE_URL=http://localhost:8888/
+    volumes:
+      - ./infra/searxng:/etc/searxng:rw
+
+volumes:
+  postgres_data:
+  redis_data:

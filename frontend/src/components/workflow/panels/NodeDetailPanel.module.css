@@ -1,0 +1,422 @@
+/* Node Detail Panel — Light Design System */
+.panel {
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    right: 20px;
+    width: 420px;
+    background: #fff;
+    border: 1px solid var(--whisper);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+    overflow-y: auto;
+    overflow-x: hidden;
+    animation: slideIn 0.2s ease-out;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.panel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Header - Sticky at top */
+.header {
+    position: sticky;
+    top: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--whisper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.closeBtn {
+    background: transparent;
+    border: none;
+    color: var(--stone);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.closeBtn:hover {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.deleteBtn {
+    background: transparent;
+    border: none;
+    color: var(--error);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.deleteBtn:hover {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+/* scrollBody wrapper */
+.scrollBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* Content wrapper inside scroll body */
+.content {
+    padding: 16px;
+}
+
+/* Section Grid - 2 columns for compact display */
+.sectionGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section {
+    margin-bottom: 14px;
+}
+
+.section:last-child {
+    margin-bottom: 0;
+}
+
+/* Compact inline section */
+.sectionInline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sectionInline .label {
+    margin-bottom: 0;
+    font-size: 11px;
+}
+
+.label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Status Badge - Compact */
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.statusBadge.pending {
+    background: var(--paper);
+    color: var(--stone);
+}
+
+.statusBadge.running {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.statusBadge.completed {
+    background: var(--success-bg);
+    color: #065f46;
+}
+
+.statusBadge.failed {
+    background: var(--error-bg);
+    color: #991b1b;
+}
+
+.statusBadge.waiting {
+    background: var(--warning-bg);
+    color: var(--warning-dark);
+}
+
+/* Agent Info - Horizontal */
+.agentInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.agentAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.agentDetails {
+    flex: 1;
+}
+
+.role {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.name {
+    font-size: 11px;
+    color: var(--stone);
+    margin-top: 1px;
+}
+
+/* Description - Compact */
+.description {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.5;
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+}
+
+/* Deliverables - Horizontal scroll */
+.deliverableGrid {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0;
+}
+
+.deliverableCard {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.deliverableCard:hover {
+    border-color: var(--info);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+}
+
+.deliverableIcon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.deliverableIcon.document {
+    background: linear-gradient(135deg, var(--paper) 0%, var(--whisper) 100%);
+}
+
+.deliverableTitle {
+    font-size: 12px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+/* Output - Compact */
+.output {
+    background: var(--paper);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 11px;
+    color: var(--stone);
+    margin: 0;
+    white-space: pre-wrap;
+    max-height: 120px;
+    overflow-y: auto;
+    border: 1px solid var(--whisper);
+}
+
+/* Human Review Section - Inside scrollable area */
+.reviewSection {
+    padding: 16px;
+    padding-bottom: 24px;
+    margin-top: 8px;
+    border-top: 1px solid var(--whisper);
+}
+
+.reviewInput {
+    width: 100%;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 12px;
+    font-family: inherit;
+    resize: none;
+    margin-bottom: 10px;
+}
+
+.reviewInput:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.reviewInput::placeholder {
+    color: var(--stone);
+}
+
+.submitBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(97, 114, 243, 0.3);
+}
+
+.submitBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.reviewSubmitted {
+    padding: 10px 12px;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-radius: 8px;
+    color: var(--success);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Analytics Section */
+.analyticsSelect {
+    width: 100%;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.analyticsSelect:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.analyticsPlaceholder {
+    font-size: 11px;
+    color: var(--stone);
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Scrollbar styling */
+.scrollBody::-webkit-scrollbar,
+.content::-webkit-scrollbar,
+.output::-webkit-scrollbar {
+    width: 4px;
+}
+
+.scrollBody::-webkit-scrollbar-track,
+.content::-webkit-scrollbar-track,
+.output::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollBody::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb,
+.output::-webkit-scrollbar-thumb {
+    background: var(--whisper);
+    border-radius: 2px;
+}
+
+.scrollBody::-webkit-scrollbar-thumb:hover,
+.content::-webkit-scrollbar-thumb:hover,
+.output::-webkit-scrollbar-thumb:hover {
+    background: var(--stone);
+}

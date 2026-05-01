@@ -1,0 +1,403 @@
+/* DeliverablePreview.module.css */
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #F9FAFB;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.typeLabel {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actionBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.actionBtn:hover {
+    background: #F3F4F6;
+    border-color: #D1D5DB;
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+}
+
+/* Slides Preview */
+.slidesPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+
+.slideViewer {
+    flex: 1;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    border-radius: 12px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.slideContent {
+    max-width: 800px;
+    width: 100%;
+    color: #F8FAFC;
+    text-align: center;
+}
+
+.slideContent h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.slideBody {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #CBD5E1;
+}
+
+.slideNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.navBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #374151;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+    background: #F3F4F6;
+}
+
+.navBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.slideCounter {
+    font-size: 14px;
+    color: #6B7280;
+    min-width: 60px;
+    text-align: center;
+}
+
+.speakerNotes {
+    padding: 16px;
+    background: #FEF3C7;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #92400E;
+}
+
+.speakerNotes strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Code Preview */
+.codePreview {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.fileTabs {
+    display: flex;
+    gap: 0;
+    background: #F3F4F6;
+    border-bottom: 1px solid #E5E7EB;
+    overflow-x: auto;
+}
+
+.fileTab {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: #6B7280;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.fileTab:hover {
+    color: #1F2937;
+    background: #E5E7EB;
+}
+
+.fileTab.active {
+    color: #3B82F6;
+    background: #FFFFFF;
+    border-bottom-color: #3B82F6;
+}
+
+.codeViewer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #1E293B;
+}
+
+.codeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: #0F172A;
+    border-bottom: 1px solid #334155;
+}
+
+.language {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.copyBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: none;
+    background: #334155;
+    color: #CBD5E1;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.copyBtn:hover {
+    background: #475569;
+}
+
+.codeContent {
+    flex: 1;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #E2E8F0;
+}
+
+/* SVG Preview */
+.svgPreview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    background: #F9FAFB;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.svgContainer {
+    max-width: 100%;
+    overflow: auto;
+}
+
+.svgContainer svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* HTML Preview */
+.htmlPreview {
+    height: 100%;
+    min-height: 500px;
+}
+
+.htmlFrame {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+
+/* Markdown Preview */
+.markdownPreview {
+    padding: 20px;
+    background: #F9FAFB;
+    border-radius: 8px;
+}
+
+.markdownContent {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #374151;
+    white-space: pre-wrap;
+    margin: 0;
+}
+
+/* JSON/Fallback Preview */
+.jsonPreview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    color: #6B7280;
+}
+
+.fallbackIcon {
+    color: #D1D5DB;
+    margin-bottom: 16px;
+}
+
+.jsonContent {
+    margin-top: 20px;
+    padding: 16px;
+    background: #F3F4F6;
+    border-radius: 8px;
+    font-size: 12px;
+    max-height: 300px;
+    overflow: auto;
+    text-align: left;
+    width: 100%;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .preview {
+        background: #1F2937;
+    }
+
+    .header {
+        background: #111827;
+        border-color: #374151;
+    }
+
+    .title {
+        color: #F9FAFB;
+    }
+
+    .actionBtn {
+        background: #374151;
+        border-color: #4B5563;
+        color: #E5E7EB;
+    }
+
+    .actionBtn:hover {
+        background: #4B5563;
+    }
+
+    .navBtn {
+        background: #374151;
+        border-color: #4B5563;
+        color: #E5E7EB;
+    }
+
+    .slideCounter {
+        color: #9CA3AF;
+    }
+
+    .svgPreview {
+        background: #111827;
+    }
+
+    .markdownPreview {
+        background: #111827;
+    }
+
+    .markdownContent {
+        color: #E5E7EB;
+    }
+
+    .fileTabs {
+        background: #111827;
+        border-color: #374151;
+    }
+
+    .fileTab {
+        color: #9CA3AF;
+    }
+
+    .fileTab:hover {
+        color: #F3F4F6;
+        background: #1F2937;
+    }
+
+    .fileTab.active {
+        color: #60A5FA;
+        background: #1F2937;
+        border-bottom-color: #60A5FA;
+    }
+}

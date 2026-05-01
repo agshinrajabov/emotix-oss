@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 25 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Calendar">
+<path id="Line_200" d="M1.1158 10.2553H23.3957" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_201" d="M17.8026 15.1371H17.8142" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_202" d="M12.2558 15.1371H12.2673" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_203" d="M6.69736 15.1371H6.70894" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_204" d="M17.8026 19.9953H17.8142" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_205" d="M12.2558 19.9953H12.2673" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_206" d="M6.69736 19.9953H6.70894" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_207" d="M17.3047 1V5.11347" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Line_208" d="M7.20688 1V5.11347" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Path" fill-rule="evenodd" clip-rule="evenodd" d="M17.5478 2.974H6.9637C3.29284 2.974 1 5.01891 1 8.77778V20.0898C1 23.9078 3.29284 26 6.9637 26H17.5363C21.2187 26 23.5 23.9433 23.5 20.1844V8.77778C23.5115 5.01891 21.2303 2.974 17.5478 2.974Z" stroke="var(--stroke-0, #3538CD)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
