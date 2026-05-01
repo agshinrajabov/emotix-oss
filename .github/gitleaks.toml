@@ -1,0 +1,83 @@
+# Gitleaks config for Emotix
+# Extends the default ruleset with custom patterns relevant to this project
+
+title = "Emotix Gitleaks Config"
+
+[extend]
+useDefault = true
+
+# --- Custom rules for Emotix ---
+
+[[rules]]
+id = "emotix-deepseek-key"
+description = "DeepSeek API key (sk- prefix)"
+regex = '''sk-[a-f0-9]{32}'''
+keywords = ["deepseek", "DEEPSEEK_API_KEY"]
+
+[[rules]]
+id = "emotix-resend-key"
+description = "Resend API key"
+regex = '''re_[A-Za-z0-9_]{24,}'''
+keywords = ["resend", "RESEND_API_KEY"]
+
+[[rules]]
+id = "emotix-google-ai-key"
+description = "Google AI / Gemini API key"
+regex = '''AIza[A-Za-z0-9_-]{35}'''
+keywords = ["AIza", "GOOGLE_AI_API_KEY", "GEMINI"]
+
+[[rules]]
+id = "emotix-cloudflare-token"
+description = "Cloudflare API token"
+regex = '''(?i)CLOUDFLARE_API_TOKEN\s*[:=]\s*['\"]?[A-Za-z0-9_-]{40}['\"]?'''
+keywords = ["cloudflare", "CLOUDFLARE_API_TOKEN"]
+
+[[rules]]
+id = "emotix-jira-secret"
+description = "Jira OAuth client secret"
+regex = '''(?i)JIRA_CLIENT_SECRET\s*[:=]\s*['\"]?[A-Za-z0-9_-]{32,}['\"]?'''
+keywords = ["JIRA_CLIENT_SECRET"]
+
+[[rules]]
+id = "emotix-figma-secret"
+description = "Figma OAuth client secret"
+regex = '''(?i)FIGMA_CLIENT_SECRET\s*[:=]\s*['\"]?[A-Za-z0-9]{30,}['\"]?'''
+keywords = ["FIGMA_CLIENT_SECRET"]
+
+[[rules]]
+id = "emotix-encryption-key"
+description = "Hex encryption key (32+ bytes)"
+regex = '''(?i)ENCRYPTION_KEY\s*[:=]\s*['\"]?[a-f0-9]{64}['\"]?'''
+keywords = ["ENCRYPTION_KEY"]
+
+# --- Allowlist (false positives) ---
+
+[allowlist]
+description = "Ignore patterns that look like secrets but aren't"
+paths = [
+  '''node_modules/''',
+  '''dist/''',
+  '''.next/''',
+  '''build/''',
+  '''.*\.svg$''',
+  '''.*\.lock$''',
+  '''package-lock\.json$''',
+  '''.*\.png$''',
+  '''.*\.jpg$''',
+]
+regexes = [
+  # .env.example placeholders
+  '''sk_test_\.\.\.''',
+  '''sk-proj-\.\.\.''',
+  '''sk-\.\.\.''',
+  '''re_\.\.\.''',
+  '''AIza\.\.\.''',
+  '''whsec_\.\.\.''',
+  '''pk_test_\.\.\.''',
+  '''price_\.\.\.''',
+  '''your_.*_here''',
+  '''YOUR_.*''',
+  '''<your-.*>''',
+  '''placeholder''',
+  '''example''',
+]
