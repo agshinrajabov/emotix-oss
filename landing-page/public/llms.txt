@@ -1,0 +1,41 @@
+# Emotix
+
+> Emotix is an AI-powered platform that transforms startup ideas into validated product briefs. Founders describe their idea in one sentence, and AI agents deliver market research, competitor analysis, user personas, and strategic recommendations — all backed by real evidence from 100+ web sources.
+
+## Core Product
+
+Emotix uses conversational AI agents to research, analyze, and validate startup ideas in minutes instead of months. Results stream into a chat interface in real time.
+
+- [App](https://app.emotix.co): Main application — sign in with Google
+- [Pricing](https://emotix.co/#pricing): Free tier (30 credits/month) and Pro ($29/month)
+- [Blog](https://emotix.co/blog): Startup validation guides and market research insights
+- [About](https://emotix.co/about): Company information — PxHurts OÜ, Estonia
+
+## Key Capabilities
+
+- Market Validation: 5-dimension scoring (demand, competition, willingness to pay, timing, accessibility) with evidence from Reddit, G2, ProductHunt, HackerNews, Capterra
+- Competitor Analysis: Feature comparison matrix, pricing, strengths/weaknesses, market positioning
+- User Personas: Evidence-informed profiles with goals, pain points, behavioral patterns
+- Customer Journey Maps: Stage-by-stage journey with touchpoints, friction points, opportunities
+- Wireframes: Low-fidelity UI wireframes generated from validated user pain points
+- Go-to-Market Strategy: Positioning, channels, launch plan based on market evidence
+- SWOT Analysis: Strengths, weaknesses, opportunities, threats from real market data
+- Business Model Canvas: Revenue model, pricing tiers, cost structure
+
+## How It Works
+
+1. Describe your startup idea in one sentence
+2. AI agents search 7+ platforms for real market signals (8-15 minutes)
+3. Results stream into your chat as interactive cards
+4. Ask follow-up questions or request specific deliverables
+
+## For Developers
+
+- [API Documentation](https://emotix.co/docs): REST API for programmatic access
+- [Startup Program](https://emotix.co/startups): Free credits for early-stage startups
+
+## Contact
+
+- Website: https://emotix.co
+- Email: hello@emotix.co
+- Company: PxHurts OÜ, Tallinn, Estonia

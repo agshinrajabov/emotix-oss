@@ -1,0 +1,538 @@
+/* 🎨 Visual Editor - Matches Emotix Design System */
+/* Uses Figma Design Tokens from globals.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--surface-lv1, #f8f8f8);
+    color: var(--text-primary, #0f1013);
+}
+
+/* Loading & Error States */
+.loading,
+.error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 16px;
+    background: var(--surface-pure, #ffffff);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--stroke-secondary, #e7e7e9);
+    border-top-color: var(--blue-primary-500, #6172f3);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error h2 {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.error button {
+    padding: 12px 24px;
+    background: var(--blue-primary-500, #6172f3);
+    color: var(--text-white, #ffffff);
+    border: none;
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.error button:hover {
+    background: var(--blue-primary-700, #3538cd);
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-3, 12px) var(--spacing-5, 20px);
+    background: var(--surface-pure, #ffffff);
+    border-bottom: 1px solid var(--stroke-secondary, #e7e7e9);
+    gap: 16px;
+}
+
+.toolbarLeft,
+.toolbarCenter,
+.toolbarRight {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl, 12px);
+}
+
+.backButton {
+    padding: var(--spacing-md, 8px) var(--spacing-4, 16px);
+    background: transparent;
+    color: var(--text-secondary, #636466);
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.backButton:hover {
+    background: var(--surface-lv1, #f8f8f8);
+    border-color: var(--neutral-300, #c3c3c4);
+    color: var(--text-primary, #0f1013);
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary, #0f1013);
+}
+
+.unsavedBadge {
+    padding: 4px 10px;
+    background: var(--orange-100, #ffecd8);
+    color: #b45309;
+    border-radius: var(--radius-4, 4px);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.iconButton {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-lv1, #f8f8f8);
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    color: var(--text-secondary, #636466);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iconButton:hover:not(:disabled) {
+    background: var(--blue-primary-100, #e0eaff);
+    border-color: var(--blue-primary-500, #6172f3);
+    color: var(--blue-primary-500, #6172f3);
+}
+
+.iconButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.themeButton {
+    padding: var(--spacing-md, 8px) var(--spacing-4, 16px);
+    background: var(--blue-primary-100, #e0eaff);
+    color: var(--blue-primary-700, #3538cd);
+    border: 1px solid var(--blue-primary-500, #6172f3);
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.themeButton:hover {
+    background: var(--blue-primary-500, #6172f3);
+    color: var(--text-white, #ffffff);
+}
+
+.saveButton {
+    padding: var(--spacing-md, 8px) var(--spacing-5, 20px);
+    background: var(--surface-pure, #ffffff);
+    color: var(--text-primary, #0f1013);
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.saveButton:hover:not(:disabled) {
+    background: var(--surface-lv1, #f8f8f8);
+    border-color: var(--neutral-300, #c3c3c4);
+}
+
+.saveButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.publishButton {
+    padding: var(--spacing-md, 8px) var(--spacing-5, 20px);
+    background: var(--blue-primary-500, #6172f3);
+    color: var(--text-white, #ffffff);
+    border: none;
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0px 4px 8px 0px rgba(97, 114, 243, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.publishButton:hover:not(:disabled) {
+    background: var(--blue-primary-700, #3538cd);
+    transform: translateY(-1px);
+    box-shadow: 0px 6px 12px 0px rgba(97, 114, 243, 0.25);
+}
+
+.publishButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.liveButton {
+    padding: var(--spacing-md, 8px) var(--spacing-4, 16px);
+    background: transparent;
+    color: #16a34a;
+    border: 1px solid #22c55e;
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.liveButton:hover {
+    background: rgba(34, 197, 94, 0.08);
+}
+
+/* Editor Area */
+.editorArea {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.previewContainer {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-5, 20px);
+    background: var(--surface-lv1, #f8f8f8);
+}
+
+.previewIframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: var(--radius-12, 12px);
+    background: white;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Theme Panel */
+.themePanel {
+    width: 320px;
+    background: var(--surface-pure, #ffffff);
+    border-left: 1px solid var(--stroke-secondary, #e7e7e9);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.themePanelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-4, 16px) var(--spacing-5, 20px);
+    border-bottom: 1px solid var(--stroke-secondary, #e7e7e9);
+}
+
+.themePanelHeader h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary, #0f1013);
+}
+
+.themePanelHeader button {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary, #939395);
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: var(--radius-4, 4px);
+    transition: all 0.2s ease;
+}
+
+.themePanelHeader button:hover {
+    background: var(--surface-lv1, #f8f8f8);
+    color: var(--text-primary, #0f1013);
+}
+
+.themePanelContent {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-5, 20px);
+}
+
+.themePanelContent h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary, #939395);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--spacing-3, 12px) 0;
+    padding-top: var(--spacing-4, 16px);
+}
+
+.themePanelContent h3:first-child {
+    padding-top: 0;
+}
+
+.themeRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg, 10px) 0;
+    border-bottom: 1px solid var(--stroke-secondary, #e7e7e9);
+}
+
+.themeRow:last-child {
+    border-bottom: none;
+}
+
+.themeRow label {
+    font-size: 14px;
+    color: var(--text-primary, #0f1013);
+    text-transform: capitalize;
+}
+
+.themeRow input[type="color"] {
+    width: 40px;
+    height: 32px;
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    cursor: pointer;
+    background: transparent;
+    padding: 2px;
+}
+
+.themeRow input[type="color"]:hover {
+    border-color: var(--blue-primary-500, #6172f3);
+}
+
+.themeRow select {
+    padding: var(--spacing-md, 8px) var(--spacing-3, 12px);
+    background: var(--surface-pure, #ffffff);
+    color: var(--text-primary, #0f1013);
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.themeRow select:hover {
+    border-color: var(--neutral-300, #c3c3c4);
+}
+
+.themeRow select:focus {
+    outline: none;
+    border-color: var(--blue-primary-500, #6172f3);
+    box-shadow: 0 0 0 3px rgba(97, 114, 243, 0.1);
+}
+
+/* Theme Sections */
+.themeSection {
+    margin-bottom: var(--spacing-5, 20px);
+    padding-bottom: var(--spacing-4, 16px);
+    border-bottom: 1px solid var(--stroke-tertiary, #f0f0f0);
+}
+
+.themeSection:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.themeSection h3 {
+    padding-top: 0;
+    margin-bottom: var(--spacing-3, 12px);
+}
+
+/* Properties Panel */
+.propertiesPanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    background: var(--surface-pure, #ffffff);
+    border-left: 1px solid var(--stroke-secondary, #e7e7e9);
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    animation: slideInRight 0.25s ease-out;
+}
+
+.propertiesPanelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-4, 16px) var(--spacing-5, 20px);
+    border-bottom: 1px solid var(--stroke-secondary, #e7e7e9);
+    background: linear-gradient(135deg, #667eea08, #764ba208);
+}
+
+.propertiesPanelHeader h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary, #0f1013);
+    display: flex;
+    align-items: center;
+}
+
+.propertiesPanelHeader button {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary, #939395);
+    cursor: pointer;
+    border-radius: var(--radius-4, 4px);
+    transition: all 0.2s ease;
+}
+
+.propertiesPanelHeader button:hover {
+    background: var(--surface-lv1, #f8f8f8);
+    color: var(--text-primary, #0f1013);
+}
+
+.propertiesPanelContent {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-5, 20px);
+}
+
+/* Text input for properties panel */
+.textInput {
+    flex: 1;
+    padding: var(--spacing-md, 8px) var(--spacing-3, 12px);
+    background: var(--surface-pure, #ffffff);
+    color: var(--text-primary, #0f1013);
+    border: 1px solid var(--stroke-secondary, #e7e7e9);
+    border-radius: var(--radius-8, 8px);
+    font-size: 13px;
+    transition: all 0.2s ease;
+    min-width: 0;
+    max-width: 150px;
+}
+
+.textInput:hover {
+    border-color: var(--neutral-300, #c3c3c4);
+}
+
+.textInput:focus {
+    outline: none;
+    border-color: var(--blue-primary-500, #6172f3);
+    box-shadow: 0 0 0 3px rgba(97, 114, 243, 0.1);
+}
+
+/* Status Bar */
+.statusBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md, 8px) var(--spacing-5, 20px);
+    background: var(--surface-pure, #ffffff);
+    border-top: 1px solid var(--stroke-secondary, #e7e7e9);
+    font-size: 12px;
+    color: var(--text-tertiary, #939395);
+}
+
+.deploymentUrl {
+    color: var(--blue-primary-500, #6172f3);
+    font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .toolbar {
+        flex-wrap: wrap;
+        gap: var(--spacing-3, 12px);
+    }
+
+    .toolbarCenter {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .title {
+        max-width: 150px;
+    }
+
+    .themePanel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 320px;
+        z-index: 100;
+        box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+    }
+}

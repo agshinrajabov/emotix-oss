@@ -1,0 +1,172 @@
+.visualContainer {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xl);
+    overflow: visible;
+}
+
+.chatWindow {
+    width: 100%;
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* Scenario content wrapper — handles cycling fade */
+.scenarioContent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.scenarioVisible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scenarioHidden {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+/* User message bubble */
+.userBubble {
+    align-self: flex-end;
+    max-width: 85%;
+    background: var(--accent);
+    border-radius: 16px 16px 4px 16px;
+    padding: 12px 16px;
+}
+
+.bubbleText {
+    font-size: 1rem;
+    color: #fff;
+    line-height: 1.5;
+}
+
+/* Agent status row */
+.agentStatus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.agentAvatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dim, rgba(97, 114, 243, 0.3)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.agentIcon {
+    font-size: 0.75rem;
+    color: #fff;
+}
+
+.agentInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.agentName {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.agentAction {
+    font-size: 0.6875rem;
+    color: var(--stone);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 2px;
+}
+
+.dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--stone);
+}
+
+/* Result card */
+.resultCard {
+    background: var(--paper);
+    border: 1px solid var(--whisper);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--whisper);
+    background: rgba(97, 114, 243, 0.04);
+}
+
+.cardIcon {
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+}
+
+.cardTitle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.cardBody {
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cardRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.cardLabel {
+    font-size: 0.8125rem;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.cardValue {
+    font-size: 0.75rem;
+    color: var(--stone);
+}
+
+.cardFooter {
+    padding: 8px 14px;
+    border-top: 1px solid var(--whisper);
+    font-size: 0.6875rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-align: center;
+}

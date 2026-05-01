@@ -1,0 +1,8 @@
+name = "emotix-subdomain-proxy"
+main = "wildcard-proxy-worker.js"
+compatibility_date = "2024-01-01"
+
+# Routes for the worker - will be configured after deployment
+# routes = [
+#   { pattern = "*.emotix.app/*", zone_name = "emotix.app" }
+# ]

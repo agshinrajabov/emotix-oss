@@ -1,0 +1,311 @@
+.canvasContainer {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  /* Light background */
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.02);
+}
+
+.reactFlow {
+  background: var(--paper);
+  /* Light background */
+}
+
+/* Controls styling */
+.controls {
+  background: var(--paper);
+  border: 1px solid var(--whisper);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  /* Softer shadow */
+}
+
+.controls button {
+  background: transparent;
+  border: none;
+  color: var(--stone);
+  /* Darker gray icon */
+  transition: all 0.2s;
+}
+
+.controls button:hover {
+  color: var(--ink);
+  /* Near black on hover */
+  background: var(--paper);
+}
+
+/* Status Indicator */
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--whisper);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.statusText {
+  color: var(--stone);
+  /* Dark text */
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Node Details Panel */
+.nodeDetailsPanel {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 280px;
+  background: var(--paper);
+  border: 1px solid var(--whisper);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  /* More distinct shadow */
+  z-index: 10;
+}
+
+.nodeDetailsPanel h3 {
+  color: var(--ink);
+  /* Near black */
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.agentRole {
+  color: var(--stone);
+  font-size: 13px;
+  margin: 0 0 12px 0;
+}
+
+.nodeStatus {
+  color: var(--stone);
+  font-size: 14px;
+  margin: 0 0 12px 0;
+}
+
+.nodeStatus strong {
+  color: var(--accent);
+}
+
+.deliverablesList h4 {
+  color: var(--stone);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 8px 0;
+}
+
+.deliverablesList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.deliverablesList li {
+  color: var(--stone);
+  font-size: 13px;
+  padding: 6px 10px;
+  background: var(--paper);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  /* Reduced margin */
+  font-family: 'SF Mono', monospace;
+  border: 1px solid var(--whisper);
+}
+
+.contextToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper);
+  color: var(--stone);
+  border: 1px solid var(--whisper);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.contextToggle:hover {
+  background-color: var(--whisper);
+  color: var(--ink);
+  border-color: var(--whisper);
+}
+
+/* Completion Panel */
+.completionPanel {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: white;
+  padding: 20px 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+  z-index: 100;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.completionHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.completionHeader span {
+  font-size: 28px;
+}
+
+.completionHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.completionContent {
+  font-size: 13px;
+}
+
+.completionStats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: 11px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.completionDeliverables {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.completionDeliverables h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.completionDeliverables ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  opacity: 0.95;
+}
+
+.completionDeliverables li {
+  margin-bottom: 4px;
+}
+
+.completionHint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* Add Node Popup */
+.addNodePopup {
+  position: absolute;
+  background: var(--ink);
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 100;
+  min-width: 200px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.addNodeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--stone);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.addNodeHeader button {
+  background: transparent;
+  border: none;
+  color: var(--stone);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.roleOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roleOption {
+  padding: 8px 12px;
+  background: var(--stone);
+  border: none;
+  border-radius: 6px;
+  color: var(--whisper);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.roleOption:hover {
+  background: var(--stone);
+  color: #fff;
+}

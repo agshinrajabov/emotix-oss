@@ -1,0 +1,9 @@
+.scrollReveal {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollReveal {
+    will-change: auto;
+  }
+}

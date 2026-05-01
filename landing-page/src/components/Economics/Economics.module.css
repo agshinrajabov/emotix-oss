@@ -1,0 +1,155 @@
+.section {
+  padding: var(--space-24) 0;
+  background-color: var(--paper);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-32) 0;
+  }
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-mobile);
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--container-padding);
+  }
+}
+
+.headline {
+  margin-bottom: var(--space-12);
+}
+
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 800px;
+}
+
+@media (min-width: 768px) {
+  .comparison {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+}
+
+.column {
+  flex: 1;
+  padding: var(--space-6);
+  border: 1px solid var(--whisper);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper);
+}
+
+.emotixColumn {
+  background-color: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.columnLabel {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--whisper);
+  margin: var(--space-4) 0;
+}
+
+.emotixColumn .divider {
+  background-color: var(--accent);
+  opacity: 0.3;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.itemLabel {
+  font-size: var(--text-sm);
+  color: var(--stone);
+}
+
+.itemValue {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--ink);
+}
+
+.emotixValue {
+  color: var(--accent);
+  font-weight: var(--font-bold);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.totalLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--ink);
+}
+
+.totalValue {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--ink);
+}
+
+.emotixTotalValue {
+  color: var(--accent);
+}
+
+.timeNote {
+  margin-top: var(--space-3);
+}
+
+.connector {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-2xl);
+  color: var(--stone);
+  padding: var(--space-4) 0;
+}
+
+@media (min-width: 768px) {
+  .connector {
+    display: flex;
+    padding: var(--space-16) 0 0;
+  }
+}
+
+.ctaWrapper {
+  margin-top: var(--space-12);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .ctaWrapper {
+    text-align: left;
+  }
+}

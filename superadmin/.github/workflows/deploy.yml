@@ -1,0 +1,48 @@
+name: Deploy Superadmin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+      
+    - name: 🔧 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+    
+    - name: 📦 Install dependencies
+      run: npm ci --legacy-peer-deps
+    
+    - name: 🔨 Build Next.js
+      env:
+        NODE_ENV: production
+      run: npm run build
+    
+    - name: 🚀 Deploy to production server
+      uses: appleboy/ssh-action@v1.0.0
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        password: ${{ secrets.SSH_PASSWORD }}
+        script: |
+          echo "🚀 Starting superadmin deployment..."
+          /var/www/emotix/deploy.sh superadmin
+    
+    - name: ✅ Deployment success
+      if: success()
+      run: echo "✅ Superadmin deployed successfully!"
+    
+    - name: ❌ Deployment failed
+      if: failure()
+      run: |
+        echo "❌ Superadmin deployment failed!"
+        echo "Check server logs with: ssh root@SERVER 'pm2 logs emotix-superadmin --lines 100'"

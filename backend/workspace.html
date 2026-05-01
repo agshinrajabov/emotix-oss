@@ -1,0 +1,1803 @@
+<html lang="en" class=" jwclhppb idc0_350">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/_next/static/css/app/layout.css?v=1766354063631"
+        data-precedence="next_static/css/app/layout.css">
+    <link rel="stylesheet" href="/_next/static/css/app/(dashboard)/office/%5BproductId%5D/page.css?v=1766354063631"
+        data-precedence="next_static/css/app/(dashboard)/office/[productId]/page.css">
+    <link rel="preload" as="script" fetchpriority="low" href="/_next/static/chunks/webpack.js?v=1766354063631">
+    <script src="/_next/static/chunks/main-app.js?v=1766354063631" async=""></script>
+    <script src="/_next/static/chunks/app-pages-internals.js" async=""></script>
+    <script src="/_next/static/chunks/app/(dashboard)/layout.js" async=""></script>
+    <script src="/_next/static/chunks/app/layout.js" async=""></script>
+    <link rel="preload" href="/_next/static/css/app/(dashboard)/office/%5BproductId%5D/page.css?v=1766354063631"
+        as="style">
+    <title>Emotix - AI Team Platform</title>
+    <meta name="description" content="Build and manage your virtual AI team with intelligent agents">
+    <meta name="next-size-adjust">
+    <script src="/_next/static/chunks/polyfills.js" nomodule=""></script>
+    <link rel="preload" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" as="font" crossorigin=""
+        type="font/woff2">
+    <style type="text/css">
+        [data-sonner-toaster][dir=ltr],
+        html[dir=ltr] {
+            --toast-icon-margin-start: -3px;
+            --toast-icon-margin-end: 4px;
+            --toast-svg-margin-start: -1px;
+            --toast-svg-margin-end: 0px;
+            --toast-button-margin-start: auto;
+            --toast-button-margin-end: 0;
+            --toast-close-button-start: 0;
+            --toast-close-button-end: unset;
+            --toast-close-button-transform: translate(-35%, -35%)
+        }
+
+        [data-sonner-toaster][dir=rtl],
+        html[dir=rtl] {
+            --toast-icon-margin-start: 4px;
+            --toast-icon-margin-end: -3px;
+            --toast-svg-margin-start: 0px;
+            --toast-svg-margin-end: -1px;
+            --toast-button-margin-start: 0;
+            --toast-button-margin-end: auto;
+            --toast-close-button-start: unset;
+            --toast-close-button-end: 0;
+            --toast-close-button-transform: translate(35%, -35%)
+        }
+
+        [data-sonner-toaster] {
+            position: fixed;
+            width: var(--width);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+            --gray1: hsl(0, 0%, 99%);
+            --gray2: hsl(0, 0%, 97.3%);
+            --gray3: hsl(0, 0%, 95.1%);
+            --gray4: hsl(0, 0%, 93%);
+            --gray5: hsl(0, 0%, 90.9%);
+            --gray6: hsl(0, 0%, 88.7%);
+            --gray7: hsl(0, 0%, 85.8%);
+            --gray8: hsl(0, 0%, 78%);
+            --gray9: hsl(0, 0%, 56.1%);
+            --gray10: hsl(0, 0%, 52.3%);
+            --gray11: hsl(0, 0%, 43.5%);
+            --gray12: hsl(0, 0%, 9%);
+            --border-radius: 8px;
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            outline: 0;
+            z-index: 999999999;
+            transition: transform .4s ease
+        }
+
+        @media (hover:none) and (pointer:coarse) {
+            [data-sonner-toaster][data-lifted=true] {
+                transform: none
+            }
+        }
+
+        [data-sonner-toaster][data-x-position=right] {
+            right: var(--offset-right)
+        }
+
+        [data-sonner-toaster][data-x-position=left] {
+            left: var(--offset-left)
+        }
+
+        [data-sonner-toaster][data-x-position=center] {
+            left: 50%;
+            transform: translateX(-50%)
+        }
+
+        [data-sonner-toaster][data-y-position=top] {
+            top: var(--offset-top)
+        }
+
+        [data-sonner-toaster][data-y-position=bottom] {
+            bottom: var(--offset-bottom)
+        }
+
+        [data-sonner-toast] {
+            --y: translateY(100%);
+            --lift-amount: calc(var(--lift) * var(--gap));
+            z-index: var(--z-index);
+            position: absolute;
+            opacity: 0;
+            transform: var(--y);
+            touch-action: none;
+            transition: transform .4s, opacity .4s, height .4s, box-shadow .2s;
+            box-sizing: border-box;
+            outline: 0;
+            overflow-wrap: anywhere
+        }
+
+        [data-sonner-toast][data-styled=true] {
+            padding: 16px;
+            background: var(--normal-bg);
+            border: 1px solid var(--normal-border);
+            color: var(--normal-text);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+            width: var(--width);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        [data-sonner-toast]:focus-visible {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1), 0 0 0 2px rgba(0, 0, 0, .2)
+        }
+
+        [data-sonner-toast][data-y-position=top] {
+            top: 0;
+            --y: translateY(-100%);
+            --lift: 1;
+            --lift-amount: calc(1 * var(--gap))
+        }
+
+        [data-sonner-toast][data-y-position=bottom] {
+            bottom: 0;
+            --y: translateY(100%);
+            --lift: -1;
+            --lift-amount: calc(var(--lift) * var(--gap))
+        }
+
+        [data-sonner-toast][data-styled=true] [data-description] {
+            font-weight: 400;
+            line-height: 1.4;
+            color: #3f3f3f
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-styled=true] [data-description] {
+            color: inherit
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] [data-description] {
+            color: #e8e8e8
+        }
+
+        [data-sonner-toast][data-styled=true] [data-title] {
+            font-weight: 500;
+            line-height: 1.5;
+            color: inherit
+        }
+
+        [data-sonner-toast][data-styled=true] [data-icon] {
+            display: flex;
+            height: 16px;
+            width: 16px;
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: var(--toast-icon-margin-start);
+            margin-right: var(--toast-icon-margin-end)
+        }
+
+        [data-sonner-toast][data-promise=true] [data-icon]>svg {
+            opacity: 0;
+            transform: scale(.8);
+            transform-origin: center;
+            animation: sonner-fade-in .3s ease forwards
+        }
+
+        [data-sonner-toast][data-styled=true] [data-icon]>* {
+            flex-shrink: 0
+        }
+
+        [data-sonner-toast][data-styled=true] [data-icon] svg {
+            margin-left: var(--toast-svg-margin-start);
+            margin-right: var(--toast-svg-margin-end)
+        }
+
+        [data-sonner-toast][data-styled=true] [data-content] {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        [data-sonner-toast][data-styled=true] [data-button] {
+            border-radius: 4px;
+            padding-left: 8px;
+            padding-right: 8px;
+            height: 24px;
+            font-size: 12px;
+            color: var(--normal-bg);
+            background: var(--normal-text);
+            margin-left: var(--toast-button-margin-start);
+            margin-right: var(--toast-button-margin-end);
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            outline: 0;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            transition: opacity .4s, box-shadow .2s
+        }
+
+        [data-sonner-toast][data-styled=true] [data-button]:focus-visible {
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, .4)
+        }
+
+        [data-sonner-toast][data-styled=true] [data-button]:first-of-type {
+            margin-left: var(--toast-button-margin-start);
+            margin-right: var(--toast-button-margin-end)
+        }
+
+        [data-sonner-toast][data-styled=true] [data-cancel] {
+            color: var(--normal-text);
+            background: rgba(0, 0, 0, .08)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-styled=true] [data-cancel] {
+            background: rgba(255, 255, 255, .3)
+        }
+
+        [data-sonner-toast][data-styled=true] [data-close-button] {
+            position: absolute;
+            left: var(--toast-close-button-start);
+            right: var(--toast-close-button-end);
+            top: 0;
+            height: 20px;
+            width: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            color: var(--gray12);
+            background: var(--normal-bg);
+            border: 1px solid var(--gray4);
+            transform: var(--toast-close-button-transform);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1;
+            transition: opacity .1s, background .2s, border-color .2s
+        }
+
+        [data-sonner-toast][data-styled=true] [data-close-button]:focus-visible {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1), 0 0 0 2px rgba(0, 0, 0, .2)
+        }
+
+        [data-sonner-toast][data-styled=true] [data-disabled=true] {
+            cursor: not-allowed
+        }
+
+        [data-sonner-toast][data-styled=true]:hover [data-close-button]:hover {
+            background: var(--gray2);
+            border-color: var(--gray5)
+        }
+
+        [data-sonner-toast][data-swiping=true]::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            right: -100%;
+            height: 100%;
+            z-index: -1
+        }
+
+        [data-sonner-toast][data-y-position=top][data-swiping=true]::before {
+            bottom: 50%;
+            transform: scaleY(3) translateY(50%)
+        }
+
+        [data-sonner-toast][data-y-position=bottom][data-swiping=true]::before {
+            top: 50%;
+            transform: scaleY(3) translateY(-50%)
+        }
+
+        [data-sonner-toast][data-swiping=false][data-removed=true]::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: scaleY(2)
+        }
+
+        [data-sonner-toast][data-expanded=true]::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            height: calc(var(--gap) + 1px);
+            bottom: 100%;
+            width: 100%
+        }
+
+        [data-sonner-toast][data-mounted=true] {
+            --y: translateY(0);
+            opacity: 1
+        }
+
+        [data-sonner-toast][data-expanded=false][data-front=false] {
+            --scale: var(--toasts-before) * 0.05 + 1;
+            --y: translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale)));
+            height: var(--front-toast-height)
+        }
+
+        [data-sonner-toast]>* {
+            transition: opacity .4s
+        }
+
+        [data-sonner-toast][data-x-position=right] {
+            right: 0
+        }
+
+        [data-sonner-toast][data-x-position=left] {
+            left: 0
+        }
+
+        [data-sonner-toast][data-expanded=false][data-front=false][data-styled=true]>* {
+            opacity: 0
+        }
+
+        [data-sonner-toast][data-visible=false] {
+            opacity: 0;
+            pointer-events: none
+        }
+
+        [data-sonner-toast][data-mounted=true][data-expanded=true] {
+            --y: translateY(calc(var(--lift) * var(--offset)));
+            height: var(--initial-height)
+        }
+
+        [data-sonner-toast][data-removed=true][data-front=true][data-swipe-out=false] {
+            --y: translateY(calc(var(--lift) * -100%));
+            opacity: 0
+        }
+
+        [data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=true] {
+            --y: translateY(calc(var(--lift) * var(--offset) + var(--lift) * -100%));
+            opacity: 0
+        }
+
+        [data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=false] {
+            --y: translateY(40%);
+            opacity: 0;
+            transition: transform .5s, opacity .2s
+        }
+
+        [data-sonner-toast][data-removed=true][data-front=false]::before {
+            height: calc(var(--initial-height) + 20%)
+        }
+
+        [data-sonner-toast][data-swiping=true] {
+            transform: var(--y) translateY(var(--swipe-amount-y, 0)) translateX(var(--swipe-amount-x, 0));
+            transition: none
+        }
+
+        [data-sonner-toast][data-swiped=true] {
+            user-select: none
+        }
+
+        [data-sonner-toast][data-swipe-out=true][data-y-position=bottom],
+        [data-sonner-toast][data-swipe-out=true][data-y-position=top] {
+            animation-duration: .2s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards
+        }
+
+        [data-sonner-toast][data-swipe-out=true][data-swipe-direction=left] {
+            animation-name: swipe-out-left
+        }
+
+        [data-sonner-toast][data-swipe-out=true][data-swipe-direction=right] {
+            animation-name: swipe-out-right
+        }
+
+        [data-sonner-toast][data-swipe-out=true][data-swipe-direction=up] {
+            animation-name: swipe-out-up
+        }
+
+        [data-sonner-toast][data-swipe-out=true][data-swipe-direction=down] {
+            animation-name: swipe-out-down
+        }
+
+        @keyframes swipe-out-left {
+            from {
+                transform: var(--y) translateX(var(--swipe-amount-x));
+                opacity: 1
+            }
+
+            to {
+                transform: var(--y) translateX(calc(var(--swipe-amount-x) - 100%));
+                opacity: 0
+            }
+        }
+
+        @keyframes swipe-out-right {
+            from {
+                transform: var(--y) translateX(var(--swipe-amount-x));
+                opacity: 1
+            }
+
+            to {
+                transform: var(--y) translateX(calc(var(--swipe-amount-x) + 100%));
+                opacity: 0
+            }
+        }
+
+        @keyframes swipe-out-up {
+            from {
+                transform: var(--y) translateY(var(--swipe-amount-y));
+                opacity: 1
+            }
+
+            to {
+                transform: var(--y) translateY(calc(var(--swipe-amount-y) - 100%));
+                opacity: 0
+            }
+        }
+
+        @keyframes swipe-out-down {
+            from {
+                transform: var(--y) translateY(var(--swipe-amount-y));
+                opacity: 1
+            }
+
+            to {
+                transform: var(--y) translateY(calc(var(--swipe-amount-y) + 100%));
+                opacity: 0
+            }
+        }
+
+        @media (max-width:600px) {
+            [data-sonner-toaster] {
+                position: fixed;
+                right: var(--mobile-offset-right);
+                left: var(--mobile-offset-left);
+                width: 100%
+            }
+
+            [data-sonner-toaster][dir=rtl] {
+                left: calc(var(--mobile-offset-left) * -1)
+            }
+
+            [data-sonner-toaster] [data-sonner-toast] {
+                left: 0;
+                right: 0;
+                width: calc(100% - var(--mobile-offset-left) * 2)
+            }
+
+            [data-sonner-toaster][data-x-position=left] {
+                left: var(--mobile-offset-left)
+            }
+
+            [data-sonner-toaster][data-y-position=bottom] {
+                bottom: var(--mobile-offset-bottom)
+            }
+
+            [data-sonner-toaster][data-y-position=top] {
+                top: var(--mobile-offset-top)
+            }
+
+            [data-sonner-toaster][data-x-position=center] {
+                left: var(--mobile-offset-left);
+                right: var(--mobile-offset-right);
+                transform: none
+            }
+        }
+
+        [data-sonner-toaster][data-sonner-theme=light] {
+            --normal-bg: #fff;
+            --normal-border: var(--gray4);
+            --normal-text: var(--gray12);
+            --success-bg: hsl(143, 85%, 96%);
+            --success-border: hsl(145, 92%, 87%);
+            --success-text: hsl(140, 100%, 27%);
+            --info-bg: hsl(208, 100%, 97%);
+            --info-border: hsl(221, 91%, 93%);
+            --info-text: hsl(210, 92%, 45%);
+            --warning-bg: hsl(49, 100%, 97%);
+            --warning-border: hsl(49, 91%, 84%);
+            --warning-text: hsl(31, 92%, 45%);
+            --error-bg: hsl(359, 100%, 97%);
+            --error-border: hsl(359, 100%, 94%);
+            --error-text: hsl(360, 100%, 45%)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=light] [data-sonner-toast][data-invert=true] {
+            --normal-bg: #000;
+            --normal-border: hsl(0, 0%, 20%);
+            --normal-text: var(--gray1)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-invert=true] {
+            --normal-bg: #fff;
+            --normal-border: var(--gray3);
+            --normal-text: var(--gray12)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] {
+            --normal-bg: #000;
+            --normal-bg-hover: hsl(0, 0%, 12%);
+            --normal-border: hsl(0, 0%, 20%);
+            --normal-border-hover: hsl(0, 0%, 25%);
+            --normal-text: var(--gray1);
+            --success-bg: hsl(150, 100%, 6%);
+            --success-border: hsl(147, 100%, 12%);
+            --success-text: hsl(150, 86%, 65%);
+            --info-bg: hsl(215, 100%, 6%);
+            --info-border: hsl(223, 43%, 17%);
+            --info-text: hsl(216, 87%, 65%);
+            --warning-bg: hsl(64, 100%, 6%);
+            --warning-border: hsl(60, 100%, 9%);
+            --warning-text: hsl(46, 87%, 65%);
+            --error-bg: hsl(358, 76%, 10%);
+            --error-border: hsl(357, 89%, 16%);
+            --error-text: hsl(358, 100%, 81%)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button] {
+            background: var(--normal-bg);
+            border-color: var(--normal-border);
+            color: var(--normal-text)
+        }
+
+        [data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]:hover {
+            background: var(--normal-bg-hover);
+            border-color: var(--normal-border-hover)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=success] {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=success] [data-close-button] {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=info] {
+            background: var(--info-bg);
+            border-color: var(--info-border);
+            color: var(--info-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=info] [data-close-button] {
+            background: var(--info-bg);
+            border-color: var(--info-border);
+            color: var(--info-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=warning] {
+            background: var(--warning-bg);
+            border-color: var(--warning-border);
+            color: var(--warning-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=warning] [data-close-button] {
+            background: var(--warning-bg);
+            border-color: var(--warning-border);
+            color: var(--warning-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=error] {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text)
+        }
+
+        [data-rich-colors=true][data-sonner-toast][data-type=error] [data-close-button] {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text)
+        }
+
+        .sonner-loading-wrapper {
+            --size: 16px;
+            height: var(--size);
+            width: var(--size);
+            position: absolute;
+            inset: 0;
+            z-index: 10
+        }
+
+        .sonner-loading-wrapper[data-visible=false] {
+            transform-origin: center;
+            animation: sonner-fade-out .2s ease forwards
+        }
+
+        .sonner-spinner {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            height: var(--size);
+            width: var(--size)
+        }
+
+        .sonner-loading-bar {
+            animation: sonner-spin 1.2s linear infinite;
+            background: var(--gray11);
+            border-radius: 6px;
+            height: 8%;
+            left: -10%;
+            position: absolute;
+            top: -3.9%;
+            width: 24%
+        }
+
+        .sonner-loading-bar:first-child {
+            animation-delay: -1.2s;
+            transform: rotate(.0001deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(2) {
+            animation-delay: -1.1s;
+            transform: rotate(30deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(3) {
+            animation-delay: -1s;
+            transform: rotate(60deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(4) {
+            animation-delay: -.9s;
+            transform: rotate(90deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(5) {
+            animation-delay: -.8s;
+            transform: rotate(120deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(6) {
+            animation-delay: -.7s;
+            transform: rotate(150deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(7) {
+            animation-delay: -.6s;
+            transform: rotate(180deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(8) {
+            animation-delay: -.5s;
+            transform: rotate(210deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(9) {
+            animation-delay: -.4s;
+            transform: rotate(240deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(10) {
+            animation-delay: -.3s;
+            transform: rotate(270deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(11) {
+            animation-delay: -.2s;
+            transform: rotate(300deg) translate(146%)
+        }
+
+        .sonner-loading-bar:nth-child(12) {
+            animation-delay: -.1s;
+            transform: rotate(330deg) translate(146%)
+        }
+
+        @keyframes sonner-fade-in {
+            0% {
+                opacity: 0;
+                transform: scale(.8)
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        @keyframes sonner-fade-out {
+            0% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(.8)
+            }
+        }
+
+        @keyframes sonner-spin {
+            0% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: .15
+            }
+        }
+
+        @media (prefers-reduced-motion) {
+
+            .sonner-loading-bar,
+            [data-sonner-toast],
+            [data-sonner-toast]>* {
+                transition: none !important;
+                animation: none !important
+            }
+        }
+
+        .sonner-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-origin: center;
+            transition: opacity .2s, transform .2s
+        }
+
+        .sonner-loader[data-visible=false] {
+            opacity: 0;
+            transform: scale(.8) translate(-50%, -50%)
+        }
+    </style>
+    <script type="text/javascript" data-name="TokenSigning" data-by="Web-eID extension"
+        src="chrome-extension://ncibgoaomkmdpilpocfeponihegamlic/token-signing-page-script.js"></script>
+    <link rel="preload" href="/logo.svg" as="image" fetchpriority="high">
+    <style type="text/css" data-styled-jsx="">
+        @-webkit-keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                -webkit-transform: scale(1);
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .8;
+                -webkit-transform: scale(1.05);
+                transform: scale(1.05)
+            }
+        }
+
+        @-moz-keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                -moz-transform: scale(1);
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .8;
+                -moz-transform: scale(1.05);
+                transform: scale(1.05)
+            }
+        }
+
+        @-o-keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                -o-transform: scale(1);
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .8;
+                -o-transform: scale(1.05);
+                transform: scale(1.05)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                -webkit-transform: scale(1);
+                -moz-transform: scale(1);
+                -o-transform: scale(1);
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .8;
+                -webkit-transform: scale(1.05);
+                -moz-transform: scale(1.05);
+                -o-transform: scale(1.05);
+                transform: scale(1.05)
+            }
+        }
+    </style>
+</head>
+
+<body class="__className_f367f3" cz-shortcut-listen="true" data-new-gr-c-s-check-loaded="14.1267.0"
+    data-gr-ext-installed=""><!--$-->
+    <div style="background-color: rgb(248, 248, 248); min-height: 100vh; font-family: Inter, sans-serif;">
+        <header
+            style="height: 56px; background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(231, 231, 233); display: flex; align-items: center; justify-content: space-between; padding: 0px 24px; position: sticky; top: 0px; z-index: 100;">
+            <a href="/" style="text-decoration: none; display: flex; align-items: center;"><img alt="Emotix"
+                    fetchpriority="high" width="32" height="32" decoding="async" data-nimg="1" src="/logo.svg"
+                    style="color: transparent; border-radius: 6px;"></a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="jsx-25d0fecde8305498" style="position: relative;"><button class="jsx-25d0fecde8305498"
+                        style="position: relative; display: flex; align-items: center; gap: 6px; padding: 6px 12px; background-color: rgb(240, 244, 255); border: 1px solid rgb(208, 217, 255); border-radius: 8px; font-size: 13px; font-weight: 500; color: rgb(97, 114, 243); cursor: pointer; transition: 0.15s; font-family: Inter, sans-serif;"><svg
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-activity "
+                            style="width: 16px; height: 16px; animation: auto ease 0s 1 normal none running none;">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg><span class="jsx-25d0fecde8305498">Activity</span>
+                        <div class="jsx-25d0fecde8305498"
+                            style="position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; background-color: rgb(239, 68, 68); border: 2px solid rgb(255, 255, 255); border-radius: 50%;">
+                        </div>
+                    </button></div><button
+                    style="display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgb(231, 231, 233); background-color: rgb(255, 255, 255); cursor: pointer; transition: 0.2s;"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-coins " style="width: 14px; height: 14px; color: rgb(97, 114, 243);">
+                        <circle cx="8" cy="8" r="6"></circle>
+                        <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                        <path d="M7 6h1v4"></path>
+                        <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+                    </svg><span
+                        style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">2600</span></button>
+                <div style="position: relative;"><button
+                        style="display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; background-color: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: 0.15s;">
+                        <div
+                            style="width: 28px; height: 28px; border-radius: 50%; background-color: rgb(97, 114, 243); display: flex; align-items: center; justify-content: center;">
+                            <span
+                                style="color: rgb(255, 255, 255); font-size: 11px; font-weight: 600; font-family: Inter, sans-serif;">A</span>
+                        </div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-chevron-down "
+                            style="width: 14px; height: 14px; color: rgb(99, 100, 102); transform: rotate(0deg); transition: transform 0.15s;">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </button></div>
+            </div>
+        </header>
+        <main>
+            <div style="font-family: Inter, sans-serif;">
+                <div
+                    style="background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(231, 231, 233); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 16px;"><button
+                            style="display: flex; align-items: center; gap: 4px; padding: 6px 10px; background-color: transparent; border: 1px solid rgb(231, 231, 233); border-radius: 6px; cursor: pointer; font-size: 13px; color: rgb(99, 100, 102);"><svg
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-left "
+                                style="width: 14px; height: 14px;">
+                                <path d="m12 19-7-7 7-7"></path>
+                                <path d="M19 12H5"></path>
+                            </svg>Back</button>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <h1 style="font-size: 18px; font-weight: 600; color: rgb(15, 16, 19); margin: 0px;">
+                                    Freelance Marketplace</h1><span
+                                    style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background-color: rgba(234, 88, 12, 0.07); color: rgb(234, 88, 12); border-radius: 12px; font-size: 11px; font-weight: 500;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-shopping-cart "
+                                        style="width: 16px; height: 16px;">
+                                        <circle cx="8" cy="21" r="1"></circle>
+                                        <circle cx="19" cy="21" r="1"></circle>
+                                        <path
+                                            d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12">
+                                        </path>
+                                    </svg>E-Commerce Hub</span>
+                            </div>
+                            <p
+                                style="font-size: 12px; color: rgb(147, 147, 149); margin: 4px 0px 0px; max-width: 500px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                A marketplace for freelance translators • 3 team members • 18 tasks</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;"><button
+                            style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 8px; font-size: 14px; font-weight: 500; color: rgb(15, 16, 19); cursor: pointer; transition: 0.2s;"><svg
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-folder "
+                                style="width: 16px; height: 16px; color: rgb(97, 114, 243);">
+                                <path
+                                    d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z">
+                                </path>
+                            </svg>Deliverables</button><button
+                            style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 8px; font-size: 14px; font-weight: 500; color: rgb(15, 16, 19); cursor: pointer;"><svg
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-file-text "
+                                style="width: 16px; height: 16px; color: rgb(99, 100, 102);">
+                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                <path d="M10 9H8"></path>
+                                <path d="M16 13H8"></path>
+                                <path d="M16 17H8"></path>
+                            </svg>History</button><button
+                            style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 8px; font-size: 14px; font-weight: 500; color: rgb(15, 16, 19); cursor: pointer; transition: 0.2s;"><svg
+                                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-zap "
+                                style="width: 16px; height: 16px; color: rgb(97, 114, 243);">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>Command Center</button></div>
+                </div>
+                <main style="display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 24px;">
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <aside
+                            style="background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 12px; padding: 16px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-users "
+                                    style="width: 16px; height: 16px; color: rgb(99, 100, 102);">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <h2 style="font-size: 14px; font-weight: 600; color: rgb(15, 16, 19); margin: 0px;">
+                                    Agent Team (3)</h2>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <div
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: rgb(248, 248, 248); border-radius: 8px; cursor: pointer; transition: background-color 0.15s;">
+                                    <div
+                                        style="width: 36px; height: 36px; border-radius: 50%; background-color: rgb(5, 150, 105); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-size: 13px; font-weight: 600;">
+                                        S</div>
+                                    <div style="flex: 1 1 0%;">
+                                        <div style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Sam (UD)
+                                        </div>
+                                        <div style="font-size: 11px; color: rgb(147, 147, 149);">UI/UX Designer</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: rgb(248, 248, 248); border-radius: 8px; cursor: pointer; transition: background-color 0.15s;">
+                                    <div
+                                        style="width: 36px; height: 36px; border-radius: 50%; background-color: rgb(97, 114, 243); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-size: 13px; font-weight: 600;">
+                                        J</div>
+                                    <div style="flex: 1 1 0%;">
+                                        <div style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Jordan
+                                            (RA)</div>
+                                        <div style="font-size: 11px; color: rgb(147, 147, 149);">Research Analyst</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: rgb(248, 248, 248); border-radius: 8px; cursor: pointer; transition: background-color 0.15s;">
+                                    <div
+                                        style="width: 36px; height: 36px; border-radius: 50%; background-color: rgb(97, 114, 243); display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-size: 13px; font-weight: 600;">
+                                        A</div>
+                                    <div style="flex: 1 1 0%;">
+                                        <div style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Alex
+                                            (SM)</div>
+                                        <div style="font-size: 11px; color: rgb(147, 147, 149);">Sale Manage</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                        <aside
+                            style="background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 12px; padding: 16px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-building2 "
+                                    style="width: 16px; height: 16px; color: rgb(99, 100, 102);">
+                                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                                    <path d="M10 6h4"></path>
+                                    <path d="M10 10h4"></path>
+                                    <path d="M10 14h4"></path>
+                                    <path d="M10 18h4"></path>
+                                </svg>
+                                <h2 style="font-size: 14px; font-weight: 600; color: rgb(15, 16, 19); margin: 0px;">
+                                    Workspace</h2>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 4px;"><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-plug " style="width: 14px; height: 14px;">
+                                            <path d="M12 22v-5"></path>
+                                            <path d="M9 8V2"></path>
+                                            <path d="M15 8V2"></path>
+                                            <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Integrations</span><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-bar-chart3 " style="width: 14px; height: 14px;">
+                                            <path d="M3 3v18h18"></path>
+                                            <path d="M18 17V9"></path>
+                                            <path d="M13 17V5"></path>
+                                            <path d="M8 17v-3"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Analytics</span><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-message-circle " style="width: 14px; height: 14px;">
+                                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Chat with
+                                        Agents</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-brain " style="width: 14px; height: 14px;">
+                                            <path
+                                                d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                                            </path>
+                                            <path
+                                                d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z">
+                                            </path>
+                                            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
+                                            <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path>
+                                            <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                                            <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                                            <path d="M19.938 10.5a4 4 0 0 1 .585.396"></path>
+                                            <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                                            <path d="M19.967 17.484A4 4 0 0 1 18 18"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Memory</span><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-bot " style="width: 14px; height: 14px;">
+                                            <path d="M12 8V4H8"></path>
+                                            <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                                            <path d="M2 14h2"></path>
+                                            <path d="M20 14h2"></path>
+                                            <path d="M15 13v2"></path>
+                                            <path d="M9 13v2"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Background
+                                        Agents</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button><button
+                                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background-color: transparent; border: none; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; transition: background-color 0.15s;"><span
+                                        style="color: rgb(99, 100, 102);"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-file-text " style="width: 14px; height: 14px;">
+                                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                            <path d="M10 9H8"></path>
+                                            <path d="M16 13H8"></path>
+                                            <path d="M16 17H8"></path>
+                                        </svg></span><span
+                                        style="font-size: 13px; font-weight: 500; color: rgb(15, 16, 19);">Reports</span><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-chevron-right "
+                                        style="width: 12px; height: 12px; color: rgb(147, 147, 149); margin-left: auto;">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg></button></div>
+                        </aside>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <section
+                            style="background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 12px; padding: 20px;">
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                                <div style="display: flex; align-items: center; gap: 8px;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-list-todo "
+                                        style="width: 16px; height: 16px; color: rgb(99, 100, 102);">
+                                        <rect x="3" y="5" width="6" height="6" rx="1"></rect>
+                                        <path d="m3 17 2 2 4-4"></path>
+                                        <path d="M13 6h8"></path>
+                                        <path d="M13 12h8"></path>
+                                        <path d="M13 18h8"></path>
+                                    </svg>
+                                    <h2 style="font-size: 14px; font-weight: 600; color: rgb(15, 16, 19); margin: 0px;">
+                                        Task Board</h2>
+                                </div>
+                                <div style="font-size: 12px; color: rgb(147, 147, 149);">10/18 completed</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <div
+                                    style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background-color: rgb(250, 250, 250); border-radius: 8px; border: 1px solid rgb(231, 231, 233);">
+                                    <div style="display: flex; flex-direction: column; gap: 2px;"><span
+                                            style="font-size: 13px; font-weight: 500; color: rgb(31, 41, 55);">Autonomous
+                                            Workflow</span><span style="font-size: 12px; color: rgb(107, 114, 128);">AI
+                                            continuously generates and executes tasks until your credit budget is
+                                            reached</span></div>
+                                    <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;"><label
+                                            style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgb(75, 85, 99); cursor: pointer;"><span>24/7
+                                                Mode</span><button
+                                                style="width: 44px; height: 24px; border-radius: 12px; border: none; background-color: rgb(209, 213, 219); cursor: pointer; position: relative; transition: background-color 0.2s;"><span
+                                                    style="position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background-color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 2px; transition: left 0.2s;"></span></button></label>
+                                    </div>
+                                </div>
+                                <div
+                                    style="height: calc(-260px + 100vh); padding: 0px; border-radius: 12px; overflow: hidden; border: 1px solid rgb(231, 231, 233);">
+                                    <div class="WorkflowCanvas_canvasContainer__x3FTd">
+                                        <div data-testid="rf__wrapper"
+                                            class="react-flow WorkflowCanvas_reactFlow__Bjfjr light" role="application"
+                                            style="width: 100%; height: 100%; overflow: hidden; position: relative; z-index: 0;">
+                                            <div class="react-flow__renderer"
+                                                style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;">
+                                                <div class="react-flow__pane draggable"
+                                                    style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;">
+                                                    <div class="react-flow__viewport xyflow__viewport react-flow__container"
+                                                        style="transform: translate(208.081px, 202.99px) scale(0.712111);">
+                                                        <div class="react-flow__edges"><svg style="z-index: 0;">
+                                                                <g class="react-flow__edge react-flow__edge-context nopan selectable"
+                                                                    tabindex="0" role="group"
+                                                                    aria-roledescription="edge"
+                                                                    data-id="e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352234864-cvket4tpi"
+                                                                    data-testid="rf__edge-e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352234864-cvket4tpi"
+                                                                    aria-label="Edge from 8a7ba520-6a60-480e-b08d-7be492f7c0fd to node-1766352234864-cvket4tpi"
+                                                                    aria-describedby="react-flow__edge-desc-1">
+                                                                    <path
+                                                                        id="e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352234864-cvket4tpi"
+                                                                        class="react-flow__edge-path ContextEdge_edge__OtRe6"
+                                                                        d="M95.28692653029597,291.1918448704735 C154.07661871426706,291.1918448704735 154.07661871426706,-56.5154646553204 212.86631089823814,-56.5154646553204"
+                                                                        fill="none"
+                                                                        style="stroke: rgb(75, 85, 99); stroke-width: 2; stroke-opacity: 0.8;">
+                                                                    </path>
+                                                                    <path
+                                                                        d="M95.28692653029597,291.1918448704735 C154.07661871426706,291.1918448704735 154.07661871426706,-56.5154646553204 212.86631089823814,-56.5154646553204"
+                                                                        fill="none" stroke-opacity="0" stroke-width="20"
+                                                                        class="react-flow__edge-interaction"></path>
+                                                                </g>
+                                                            </svg><svg style="z-index: 0;">
+                                                                <g class="react-flow__edge react-flow__edge-context nopan selectable"
+                                                                    tabindex="0" role="group"
+                                                                    aria-roledescription="edge"
+                                                                    data-id="e-node-1766352234864-cvket4tpi-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    data-testid="rf__edge-e-node-1766352234864-cvket4tpi-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    aria-label="Edge from node-1766352234864-cvket4tpi to d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    aria-describedby="react-flow__edge-desc-1">
+                                                                    <path
+                                                                        id="e-node-1766352234864-cvket4tpi-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                        class="react-flow__edge-path ContextEdge_edge__OtRe6"
+                                                                        d="M553.1560684761912,-56.5154646553204 C696.1190595714278,-56.5154646553204 696.1190595714278,221.4896340725815 839.0820506666644,221.4896340725815"
+                                                                        fill="none"
+                                                                        style="stroke: rgb(75, 85, 99); stroke-width: 2; stroke-opacity: 0.8;">
+                                                                    </path>
+                                                                    <path
+                                                                        d="M553.1560684761912,-56.5154646553204 C696.1190595714278,-56.5154646553204 696.1190595714278,221.4896340725815 839.0820506666644,221.4896340725815"
+                                                                        fill="none" stroke-opacity="0" stroke-width="20"
+                                                                        class="react-flow__edge-interaction"></path>
+                                                                </g>
+                                                            </svg><svg style="z-index: 0;">
+                                                                <g class="react-flow__edge react-flow__edge-context nopan selectable"
+                                                                    tabindex="0" role="group"
+                                                                    aria-roledescription="edge"
+                                                                    data-id="e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352255970-12b833yl2"
+                                                                    data-testid="rf__edge-e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352255970-12b833yl2"
+                                                                    aria-label="Edge from 8a7ba520-6a60-480e-b08d-7be492f7c0fd to node-1766352255970-12b833yl2"
+                                                                    aria-describedby="react-flow__edge-desc-1">
+                                                                    <path
+                                                                        id="e-8a7ba520-6a60-480e-b08d-7be492f7c0fd-node-1766352255970-12b833yl2"
+                                                                        class="react-flow__edge-path ContextEdge_edge__OtRe6"
+                                                                        d="M95.28692653029597,291.1918448704735 C143.02223084832497,291.1918448704735 143.02223084832497,552.2463984528955 190.757535166354,552.2463984528955"
+                                                                        fill="none"
+                                                                        style="stroke: rgb(75, 85, 99); stroke-width: 2; stroke-opacity: 0.8;">
+                                                                    </path>
+                                                                    <path
+                                                                        d="M95.28692653029597,291.1918448704735 C143.02223084832497,291.1918448704735 143.02223084832497,552.2463984528955 190.757535166354,552.2463984528955"
+                                                                        fill="none" stroke-opacity="0" stroke-width="20"
+                                                                        class="react-flow__edge-interaction"></path>
+                                                                </g>
+                                                            </svg><svg style="z-index: 0;">
+                                                                <g class="react-flow__edge react-flow__edge-context nopan selectable"
+                                                                    tabindex="0" role="group"
+                                                                    aria-roledescription="edge"
+                                                                    data-id="e-node-1766352255970-12b833yl2-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    data-testid="rf__edge-e-node-1766352255970-12b833yl2-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    aria-label="Edge from node-1766352255970-12b833yl2 to d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                    aria-describedby="react-flow__edge-desc-1">
+                                                                    <path
+                                                                        id="e-node-1766352255970-12b833yl2-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                        class="react-flow__edge-path ContextEdge_edge__OtRe6"
+                                                                        d="M623.1739852856998,552.2463984528955 C731.128017976182,552.2463984528955 731.128017976182,221.4896340725815 839.0820506666644,221.4896340725815"
+                                                                        fill="none"
+                                                                        style="stroke: rgb(75, 85, 99); stroke-width: 2; stroke-opacity: 0.8;">
+                                                                    </path>
+                                                                    <path
+                                                                        d="M623.1739852856998,552.2463984528955 C731.128017976182,552.2463984528955 731.128017976182,221.4896340725815 839.0820506666644,221.4896340725815"
+                                                                        fill="none" stroke-opacity="0" stroke-width="20"
+                                                                        class="react-flow__edge-interaction"></path>
+                                                                </g>
+                                                            </svg><svg style="z-index: 0;">
+                                                                <g class="react-flow__edge react-flow__edge-context nopan selectable"
+                                                                    tabindex="0" role="group"
+                                                                    aria-roledescription="edge"
+                                                                    data-id="e-d0dd56d9-8af6-4b27-a515-5722682206ec-node-1766352282497-g09710kjx"
+                                                                    data-testid="rf__edge-e-d0dd56d9-8af6-4b27-a515-5722682206ec-node-1766352282497-g09710kjx"
+                                                                    aria-label="Edge from d0dd56d9-8af6-4b27-a515-5722682206ec to node-1766352282497-g09710kjx"
+                                                                    aria-describedby="react-flow__edge-desc-1">
+                                                                    <path
+                                                                        id="e-d0dd56d9-8af6-4b27-a515-5722682206ec-node-1766352282497-g09710kjx"
+                                                                        class="react-flow__edge-path ContextEdge_edge__OtRe6"
+                                                                        d="M1143.0782644877013,221.4896340725815 C1267.1134817702518,221.4896340725815 1267.1134817702518,223.50667032007178 1391.1486990528024,223.50667032007178"
+                                                                        fill="none"
+                                                                        style="stroke: rgb(75, 85, 99); stroke-width: 2; stroke-opacity: 0.8;">
+                                                                    </path>
+                                                                    <path
+                                                                        d="M1143.0782644877013,221.4896340725815 C1267.1134817702518,221.4896340725815 1267.1134817702518,223.50667032007178 1391.1486990528024,223.50667032007178"
+                                                                        fill="none" stroke-opacity="0" stroke-width="20"
+                                                                        class="react-flow__edge-interaction"></path>
+                                                                </g>
+                                                            </svg></div>
+                                                        <div class="react-flow__edgelabel-renderer">
+                                                            <div class="ContextEdge_edgeLabel__nEGBF"
+                                                                title="View Deliverable"
+                                                                style="position: absolute; transform: translate(-50%, -50%) translate(154.077px, 117.338px); pointer-events: all; cursor: pointer; display: flex; align-items: center; gap: 4px; z-index: 10;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                                    height="10" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-file-text ">
+                                                                    <path
+                                                                        d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z">
+                                                                    </path>
+                                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                                    <path d="M10 9H8"></path>
+                                                                    <path d="M16 13H8"></path>
+                                                                    <path d="M16 17H8"></path>
+                                                                </svg><span>deliverable</span><svg
+                                                                    xmlns="http://www.w3.org/2000/svg" width="8"
+                                                                    height="8" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-external-link "
+                                                                    style="opacity: 0.7;">
+                                                                    <path d="M15 3h6v6"></path>
+                                                                    <path d="M10 14 21 3"></path>
+                                                                    <path
+                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                    </path>
+                                                                </svg></div>
+                                                            <div class="ContextEdge_edgeLabel__nEGBF"
+                                                                title="View Deliverable"
+                                                                style="position: absolute; transform: translate(-50%, -50%) translate(696.119px, 82.4871px); pointer-events: all; cursor: pointer; display: flex; align-items: center; gap: 4px; z-index: 10;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                                    height="10" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-file-text ">
+                                                                    <path
+                                                                        d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z">
+                                                                    </path>
+                                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                                    <path d="M10 9H8"></path>
+                                                                    <path d="M16 13H8"></path>
+                                                                    <path d="M16 17H8"></path>
+                                                                </svg><span>deliverable</span><svg
+                                                                    xmlns="http://www.w3.org/2000/svg" width="8"
+                                                                    height="8" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-external-link "
+                                                                    style="opacity: 0.7;">
+                                                                    <path d="M15 3h6v6"></path>
+                                                                    <path d="M10 14 21 3"></path>
+                                                                    <path
+                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                    </path>
+                                                                </svg></div>
+                                                            <div class="ContextEdge_edgeLabel__nEGBF"
+                                                                title="View Deliverable"
+                                                                style="position: absolute; transform: translate(-50%, -50%) translate(143.022px, 421.719px); pointer-events: all; cursor: pointer; display: flex; align-items: center; gap: 4px; z-index: 10;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                                    height="10" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-file-text ">
+                                                                    <path
+                                                                        d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z">
+                                                                    </path>
+                                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                                    <path d="M10 9H8"></path>
+                                                                    <path d="M16 13H8"></path>
+                                                                    <path d="M16 17H8"></path>
+                                                                </svg><span>deliverable</span><svg
+                                                                    xmlns="http://www.w3.org/2000/svg" width="8"
+                                                                    height="8" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-external-link "
+                                                                    style="opacity: 0.7;">
+                                                                    <path d="M15 3h6v6"></path>
+                                                                    <path d="M10 14 21 3"></path>
+                                                                    <path
+                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                    </path>
+                                                                </svg></div>
+                                                            <div class="ContextEdge_edgeLabel__nEGBF"
+                                                                title="View Deliverable"
+                                                                style="position: absolute; transform: translate(-50%, -50%) translate(731.128px, 386.868px); pointer-events: all; cursor: pointer; display: flex; align-items: center; gap: 4px; z-index: 10;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                                    height="10" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-file-text ">
+                                                                    <path
+                                                                        d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z">
+                                                                    </path>
+                                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                                    <path d="M10 9H8"></path>
+                                                                    <path d="M16 13H8"></path>
+                                                                    <path d="M16 17H8"></path>
+                                                                </svg><span>deliverable</span><svg
+                                                                    xmlns="http://www.w3.org/2000/svg" width="8"
+                                                                    height="8" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-external-link "
+                                                                    style="opacity: 0.7;">
+                                                                    <path d="M15 3h6v6"></path>
+                                                                    <path d="M10 14 21 3"></path>
+                                                                    <path
+                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                    </path>
+                                                                </svg></div>
+                                                            <div class="ContextEdge_edgeLabel__nEGBF"
+                                                                title="View Deliverable"
+                                                                style="position: absolute; transform: translate(-50%, -50%) translate(1267.11px, 222.498px); pointer-events: all; cursor: pointer; display: flex; align-items: center; gap: 4px; z-index: 10;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                                    height="10" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-file-text ">
+                                                                    <path
+                                                                        d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z">
+                                                                    </path>
+                                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                                    <path d="M10 9H8"></path>
+                                                                    <path d="M16 13H8"></path>
+                                                                    <path d="M16 17H8"></path>
+                                                                </svg><span>deliverable</span><svg
+                                                                    xmlns="http://www.w3.org/2000/svg" width="8"
+                                                                    height="8" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-external-link "
+                                                                    style="opacity: 0.7;">
+                                                                    <path d="M15 3h6v6"></path>
+                                                                    <path d="M10 14 21 3"></path>
+                                                                    <path
+                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                    </path>
+                                                                </svg></div>
+                                                        </div>
+                                                        <div class="react-flow__nodes"
+                                                            style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;">
+                                                            <div class="react-flow__node react-flow__node-agent nopan selectable draggable"
+                                                                data-id="8a7ba520-6a60-480e-b08d-7be492f7c0fd"
+                                                                data-testid="rf__node-8a7ba520-6a60-480e-b08d-7be492f7c0fd"
+                                                                tabindex="0" role="group" aria-roledescription="node"
+                                                                aria-describedby="react-flow__node-desc-1"
+                                                                style="z-index: 0; transform: translate(-196.713px, 193.855px); pointer-events: all; visibility: visible;">
+                                                                <div
+                                                                    class="AgentNode_agentNode__sxYFX AgentNode_status-completed__5gYWj  ">
+                                                                    <div data-nodeid="8a7ba520-6a60-480e-b08d-7be492f7c0fd"
+                                                                        data-handlepos="left"
+                                                                        data-id="1-8a7ba520-6a60-480e-b08d-7be492f7c0fd-null-target"
+                                                                        class="react-flow__handle react-flow__handle-left nodrag nopan AgentNode_handleInput__7zDa1 target connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                    <div class="AgentNode_statusBadge__B46fT"><svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                                            fill="none" stroke="currentColor"
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            class="lucide lucide-check-circle2 AgentNode_completedIcon__wf0Y_">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="m9 12 2 2 4-4"></path>
+                                                                        </svg><span>Done</span></div>
+                                                                    <div class="AgentNode_agentInfo__ox3kc">
+                                                                        <div class="AgentNode_agentAvatar__uTSme"
+                                                                            style="background-color: rgb(97, 114, 243);">
+                                                                            P</div>
+                                                                        <div class="AgentNode_agentDetails___ujVN">
+                                                                            <div class="AgentNode_agentName__x2Jqd">
+                                                                                Product Manager</div>
+                                                                            <div class="AgentNode_agentRole__jyxBl">
+                                                                                Product Manager</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="AgentNode_taskInfo__yaFOy">
+                                                                        <div class="AgentNode_taskTitle__0vVYP">Define
+                                                                            Core Marketplace Features</div>
+                                                                        <div class="AgentNode_toolHint__Z50F_">🛠️
+                                                                            roadmapping</div>
+                                                                    </div>
+                                                                    <div class="AgentNode_deliverables__ciC7_"
+                                                                        title="Click to view deliverables"><span
+                                                                            class="AgentNode_deliverablesDot__v7J9x"></span>📄
+                                                                        1 deliverable</div>
+                                                                    <div data-nodeid="8a7ba520-6a60-480e-b08d-7be492f7c0fd"
+                                                                        data-handlepos="right"
+                                                                        data-id="1-8a7ba520-6a60-480e-b08d-7be492f7c0fd-null-source"
+                                                                        class="react-flow__handle react-flow__handle-right nodrag nopan AgentNode_handleOutput__IWYRp source connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="react-flow__node react-flow__node-agent nopan selectable draggable"
+                                                                data-id="d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                data-testid="rf__node-d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                tabindex="0" role="group" aria-roledescription="node"
+                                                                aria-describedby="react-flow__node-desc-1"
+                                                                style="z-index: 0; transform: translate(851.078px, 124.153px); pointer-events: all; visibility: visible;">
+                                                                <div
+                                                                    class="AgentNode_agentNode__sxYFX AgentNode_status-completed__5gYWj  ">
+                                                                    <div data-nodeid="d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                        data-handlepos="left"
+                                                                        data-id="1-d0dd56d9-8af6-4b27-a515-5722682206ec-null-target"
+                                                                        class="react-flow__handle react-flow__handle-left nodrag nopan AgentNode_handleInput__7zDa1 target connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                    <div class="AgentNode_statusBadge__B46fT"><svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                                            fill="none" stroke="currentColor"
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            class="lucide lucide-check-circle2 AgentNode_completedIcon__wf0Y_">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="m9 12 2 2 4-4"></path>
+                                                                        </svg><span>Done</span></div>
+                                                                    <div class="AgentNode_agentInfo__ox3kc">
+                                                                        <div class="AgentNode_agentAvatar__uTSme"
+                                                                            style="background-color: rgb(5, 150, 105);">
+                                                                            S</div>
+                                                                        <div class="AgentNode_agentDetails___ujVN">
+                                                                            <div class="AgentNode_agentName__x2Jqd">Sam
+                                                                                (UD)</div>
+                                                                            <div class="AgentNode_agentRole__jyxBl">
+                                                                                UI/UX Designer</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="AgentNode_taskInfo__yaFOy">
+                                                                        <div class="AgentNode_taskTitle__0vVYP">Create
+                                                                            Wireframes for Key Pages</div>
+                                                                        <div class="AgentNode_toolHint__Z50F_">🛠️
+                                                                            wireframing</div>
+                                                                    </div>
+                                                                    <div class="AgentNode_deliverables__ciC7_"
+                                                                        title="Click to view deliverables"><span
+                                                                            class="AgentNode_deliverablesDot__v7J9x"></span>📄
+                                                                        1 deliverable</div>
+                                                                    <div data-nodeid="d0dd56d9-8af6-4b27-a515-5722682206ec"
+                                                                        data-handlepos="right"
+                                                                        data-id="1-d0dd56d9-8af6-4b27-a515-5722682206ec-null-source"
+                                                                        class="react-flow__handle react-flow__handle-right nodrag nopan AgentNode_handleOutput__IWYRp source connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="react-flow__node react-flow__node-agent nopan selectable draggable"
+                                                                data-id="node-1766352234864-cvket4tpi"
+                                                                data-testid="rf__node-node-1766352234864-cvket4tpi"
+                                                                tabindex="0" role="group" aria-roledescription="node"
+                                                                aria-describedby="react-flow__node-desc-1"
+                                                                style="z-index: 0; transform: translate(224.863px, -153.852px); pointer-events: all; visibility: visible;">
+                                                                <div
+                                                                    class="AgentNode_agentNode__sxYFX AgentNode_status-completed__5gYWj  ">
+                                                                    <div data-nodeid="node-1766352234864-cvket4tpi"
+                                                                        data-handlepos="left"
+                                                                        data-id="1-node-1766352234864-cvket4tpi-null-target"
+                                                                        class="react-flow__handle react-flow__handle-left nodrag nopan AgentNode_handleInput__7zDa1 target connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                    <div class="AgentNode_statusBadge__B46fT"><svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                                            fill="none" stroke="currentColor"
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            class="lucide lucide-check-circle2 AgentNode_completedIcon__wf0Y_">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="m9 12 2 2 4-4"></path>
+                                                                        </svg><span>Done</span></div>
+                                                                    <div class="AgentNode_agentInfo__ox3kc">
+                                                                        <div class="AgentNode_agentAvatar__uTSme"
+                                                                            style="background-color: rgb(97, 114, 243);">
+                                                                            J</div>
+                                                                        <div class="AgentNode_agentDetails___ujVN">
+                                                                            <div class="AgentNode_agentName__x2Jqd">
+                                                                                Jordan (RA)</div>
+                                                                            <div class="AgentNode_agentRole__jyxBl">
+                                                                                Research Analyst</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="AgentNode_taskInfo__yaFOy">
+                                                                        <div class="AgentNode_taskTitle__0vVYP">Analyze
+                                                                            translator marketplace competitors</div>
+                                                                        <div class="AgentNode_toolHint__Z50F_">🛠️
+                                                                            research_competitors</div>
+                                                                    </div>
+                                                                    <div class="AgentNode_deliverables__ciC7_"
+                                                                        title="Click to view deliverables"><span
+                                                                            class="AgentNode_deliverablesDot__v7J9x"></span>📄
+                                                                        1 deliverable</div>
+                                                                    <div data-nodeid="node-1766352234864-cvket4tpi"
+                                                                        data-handlepos="right"
+                                                                        data-id="1-node-1766352234864-cvket4tpi-null-source"
+                                                                        class="react-flow__handle react-flow__handle-right nodrag nopan AgentNode_handleOutput__IWYRp source connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="react-flow__node react-flow__node-agent nopan selectable draggable"
+                                                                data-id="node-1766352255970-12b833yl2"
+                                                                data-testid="rf__node-node-1766352255970-12b833yl2"
+                                                                tabindex="0" role="group" aria-roledescription="node"
+                                                                aria-describedby="react-flow__node-desc-1"
+                                                                style="z-index: 0; transform: translate(202.754px, 454.91px); pointer-events: all; visibility: visible;">
+                                                                <div
+                                                                    class="AgentNode_agentNode__sxYFX AgentNode_status-completed__5gYWj  ">
+                                                                    <div data-nodeid="node-1766352255970-12b833yl2"
+                                                                        data-handlepos="left"
+                                                                        data-id="1-node-1766352255970-12b833yl2-null-target"
+                                                                        class="react-flow__handle react-flow__handle-left nodrag nopan AgentNode_handleInput__7zDa1 target connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                    <div class="AgentNode_statusBadge__B46fT"><svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                                            fill="none" stroke="currentColor"
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            class="lucide lucide-check-circle2 AgentNode_completedIcon__wf0Y_">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="m9 12 2 2 4-4"></path>
+                                                                        </svg><span>Done</span></div>
+                                                                    <div class="AgentNode_agentInfo__ox3kc">
+                                                                        <div class="AgentNode_agentAvatar__uTSme"
+                                                                            style="background-color: rgb(220, 38, 38);">
+                                                                            J</div>
+                                                                        <div class="AgentNode_agentDetails___ujVN">
+                                                                            <div class="AgentNode_agentName__x2Jqd">
+                                                                                Jordan (MS)</div>
+                                                                            <div class="AgentNode_agentRole__jyxBl">
+                                                                                Marketing Specialist</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="AgentNode_taskInfo__yaFOy">
+                                                                        <div class="AgentNode_taskTitle__0vVYP">Create
+                                                                            initial marketing strategy for translator
+                                                                            marketplace</div>
+                                                                        <div class="AgentNode_toolHint__Z50F_">🛠️
+                                                                            research_competitors</div>
+                                                                    </div>
+                                                                    <div class="AgentNode_deliverables__ciC7_"
+                                                                        title="Click to view deliverables"><span
+                                                                            class="AgentNode_deliverablesDot__v7J9x"></span>📄
+                                                                        1 deliverable</div>
+                                                                    <div data-nodeid="node-1766352255970-12b833yl2"
+                                                                        data-handlepos="right"
+                                                                        data-id="1-node-1766352255970-12b833yl2-null-source"
+                                                                        class="react-flow__handle react-flow__handle-right nodrag nopan AgentNode_handleOutput__IWYRp source connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="react-flow__node react-flow__node-agent nopan selectable draggable"
+                                                                data-id="node-1766352282497-g09710kjx"
+                                                                data-testid="rf__node-node-1766352282497-g09710kjx"
+                                                                tabindex="0" role="group" aria-roledescription="node"
+                                                                aria-describedby="react-flow__node-desc-1"
+                                                                style="z-index: 0; transform: translate(1403.15px, 126.17px); pointer-events: all; visibility: visible;">
+                                                                <div
+                                                                    class="AgentNode_agentNode__sxYFX AgentNode_status-completed__5gYWj  ">
+                                                                    <div data-nodeid="node-1766352282497-g09710kjx"
+                                                                        data-handlepos="left"
+                                                                        data-id="1-node-1766352282497-g09710kjx-null-target"
+                                                                        class="react-flow__handle react-flow__handle-left nodrag nopan AgentNode_handleInput__7zDa1 target connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                    <div class="AgentNode_statusBadge__B46fT"><svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16" viewBox="0 0 24 24"
+                                                                            fill="none" stroke="currentColor"
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            class="lucide lucide-check-circle2 AgentNode_completedIcon__wf0Y_">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="m9 12 2 2 4-4"></path>
+                                                                        </svg><span>Done</span></div>
+                                                                    <div class="AgentNode_agentInfo__ox3kc">
+                                                                        <div class="AgentNode_agentAvatar__uTSme"
+                                                                            style="background-color: rgb(97, 114, 243);">
+                                                                            A</div>
+                                                                        <div class="AgentNode_agentDetails___ujVN">
+                                                                            <div class="AgentNode_agentName__x2Jqd">Alex
+                                                                                (SM)</div>
+                                                                            <div class="AgentNode_agentRole__jyxBl">Sale
+                                                                                Manage</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="AgentNode_taskInfo__yaFOy">
+                                                                        <div class="AgentNode_taskTitle__0vVYP">Develop
+                                                                            translator onboarding sales strategy</div>
+                                                                        <div class="AgentNode_toolHint__Z50F_">🛠️
+                                                                            create_sales_strategy</div>
+                                                                    </div>
+                                                                    <div class="AgentNode_deliverables__ciC7_"
+                                                                        title="Click to view deliverables"><span
+                                                                            class="AgentNode_deliverablesDot__v7J9x"></span>📄
+                                                                        1 deliverable</div>
+                                                                    <div data-nodeid="node-1766352282497-g09710kjx"
+                                                                        data-handlepos="right"
+                                                                        data-id="1-node-1766352282497-g09710kjx-null-source"
+                                                                        class="react-flow__handle react-flow__handle-right nodrag nopan AgentNode_handleOutput__IWYRp source connectable connectablestart connectableend connectionindicator">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="react-flow__viewport-portal"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="react-flow__panel react-flow__controls vertical WorkflowCanvas_controls__JDTBY bottom left"
+                                                data-testid="rf__controls" aria-label="Control Panel"><button
+                                                    type="button"
+                                                    class="react-flow__controls-button react-flow__controls-zoomin"
+                                                    title="Zoom In" aria-label="Zoom In"><svg
+                                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                                                        <path
+                                                            d="M32 18.133H18.133V32h-4.266V18.133H0v-4.266h13.867V0h4.266v13.867H32z">
+                                                        </path>
+                                                    </svg></button><button type="button"
+                                                    class="react-flow__controls-button react-flow__controls-zoomout"
+                                                    title="Zoom Out" aria-label="Zoom Out"><svg
+                                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 5">
+                                                        <path d="M0 0h32v4.2H0z"></path>
+                                                    </svg></button><button type="button"
+                                                    class="react-flow__controls-button react-flow__controls-fitview"
+                                                    title="Fit View" aria-label="Fit View"><svg
+                                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 30">
+                                                        <path
+                                                            d="M3.692 4.63c0-.53.4-.938.939-.938h5.215V0H4.708C2.13 0 0 2.054 0 4.63v5.216h3.692V4.631zM27.354 0h-5.2v3.692h5.17c.53 0 .984.4.984.939v5.215H32V4.631A4.624 4.624 0 0027.354 0zm.954 24.83c0 .532-.4.94-.939.94h-5.215v3.768h5.215c2.577 0 4.631-2.13 4.631-4.707v-5.139h-3.692v5.139zm-23.677.94c-.531 0-.939-.4-.939-.94v-5.138H0v5.139c0 2.577 2.13 4.707 4.708 4.707h5.138V25.77H4.631z">
+                                                        </path>
+                                                    </svg></button><button type="button"
+                                                    class="react-flow__controls-button react-flow__controls-interactive"
+                                                    title="Toggle Interactivity" aria-label="Toggle Interactivity"><svg
+                                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 32">
+                                                        <path
+                                                            d="M21.333 10.667H19.81V7.619C19.81 3.429 16.38 0 12.19 0c-4.114 1.828-1.37 2.133.305 2.438 1.676.305 4.42 2.59 4.42 5.181v3.048H3.047A3.056 3.056 0 000 13.714v15.238A3.056 3.056 0 003.048 32h18.285a3.056 3.056 0 003.048-3.048V13.714a3.056 3.056 0 00-3.048-3.047zM12.19 24.533a3.056 3.056 0 01-3.047-3.047 3.056 3.056 0 013.047-3.048 3.056 3.056 0 013.048 3.048 3.056 3.056 0 01-3.048 3.047z">
+                                                        </path>
+                                                    </svg></button></div><svg class="react-flow__background"
+                                                data-testid="rf__background"
+                                                style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; --xy-background-pattern-color-props: #1f2937;">
+                                                <pattern id="pattern-1" x="8.690404052578511" y="3.5986491569658448"
+                                                    width="14.242212944868113" height="14.242212944868113"
+                                                    patternUnits="userSpaceOnUse"
+                                                    patternTransform="translate(-8.121106472434057,-8.121106472434057)">
+                                                    <circle cx="0.35605532362170284" cy="0.35605532362170284"
+                                                        r="0.35605532362170284"
+                                                        class="react-flow__background-pattern dots"></circle>
+                                                </pattern>
+                                                <rect x="0" y="0" width="100%" height="100%" fill="url(#pattern-1)">
+                                                </rect>
+                                            </svg>
+                                            <div class="react-flow__panel top right">
+                                                <div class="FlowControlPanel_controlPanel__vAGaX"><button
+                                                        class="FlowControlPanel_controlButton__yNz25 FlowControlPanel_restartButton__bxd6V"
+                                                        title="Reset all nodes and run workflow again"><svg
+                                                            xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                            stroke-width="2" stroke-linecap="round"
+                                                            stroke-linejoin="round" class="lucide lucide-rotate-ccw ">
+                                                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8">
+                                                            </path>
+                                                            <path d="M3 3v5h5"></path>
+                                                        </svg><span>Run Again</span></button></div><button
+                                                    class="WorkflowCanvas_contextToggle__l9Gxb"
+                                                    title="Toggle Context View">Context</button>
+                                            </div>
+                                            <div class="react-flow__panel top left">
+                                                <div class="WorkflowCanvas_statusIndicator__pvSsi">
+                                                    <div class="WorkflowCanvas_statusDot__z1KoG"
+                                                        style="background-color: rgb(34, 197, 94);"></div><span
+                                                        class="WorkflowCanvas_statusText__bZcri">✅ Completed</span>
+                                                </div>
+                                            </div>
+                                            <div id="react-flow__node-desc-1" style="display: none;">Press enter or
+                                                space to select a node. You can then use the arrow keys to move the node
+                                                around. Press delete to remove it and escape to cancel.</div>
+                                            <div id="react-flow__edge-desc-1" style="display: none;">Press enter or
+                                                space to select an edge. You can then press delete to remove it or
+                                                escape to cancel.</div>
+                                            <div id="react-flow__aria-live-1" aria-live="assertive" aria-atomic="true"
+                                                style="position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(100%);">
+                                            </div>
+                                        </div>
+                                        <div
+                                            style="position: absolute; bottom: 24px; right: 24px; background: rgb(255, 255, 255); border: 1px solid rgb(231, 231, 233); border-radius: 12px; box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 24px; z-index: 100; padding: 16px 20px; min-width: 260px; max-width: 320px; display: flex; flex-direction: column; gap: 12px;">
+                                            <button
+                                                style="position: absolute; top: 8px; right: 8px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 4px; color: rgb(147, 147, 149); display: flex; align-items: center; justify-content: center;"><svg
+                                                    width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round">
+                                                    <path d="M18 6L6 18"></path>
+                                                    <path d="M6 6l12 12"></path>
+                                                </svg></button>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 32px; height: 32px; border-radius: 50%; background-color: rgb(236, 253, 245); display: flex; align-items: center; justify-content: center;">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                        viewBox="0 0 24 24" fill="none" stroke="#10b981"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="lucide lucide-check-circle2 ">
+                                                        <circle cx="12" cy="12" r="10"></circle>
+                                                        <path d="m9 12 2 2 4-4"></path>
+                                                    </svg></div>
+                                                <div>
+                                                    <h3
+                                                        style="font-size: 14px; font-weight: 600; color: rgb(15, 16, 19); margin: 0px; font-family: Inter, sans-serif;">
+                                                        Workflow completed</h3>
+                                                    <p
+                                                        style="font-size: 12px; color: rgb(99, 100, 102); margin: 0px; font-family: Inter, sans-serif;">
+                                                        3 agents • 75.5h</p>
+                                                </div>
+                                            </div><button
+                                                style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; background-color: rgb(97, 114, 243); color: rgb(255, 255, 255); border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: Inter, sans-serif; transition: background-color 0.15s;">View
+                                                Report<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-arrow-right ">
+                                                    <path d="M5 12h14"></path>
+                                                    <path d="m12 5 7 7-7 7"></path>
+                                                </svg></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+            </div>
+        </main>
+    </div><!--/$-->
+    <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text"
+        aria-atomic="false"></section>
+    <script src="/_next/static/chunks/webpack.js?v=1766354063631" async=""></script>
+    <script>(self.__next_f = self.__next_f || []).push([0]); self.__next_f.push([2, null])</script>
+    <script>self.__next_f.push([1, "1:HL[\"/_next/static/media/e4af272ccee01ff0-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n2:HL[\"/_next/static/css/app/layout.css?v=1766354063631\",\"style\"]\n3:HL[\"/_next/static/css/app/(dashboard)/office/%5BproductId%5D/page.css?v=1766354063631\",\"style\"]\n0:D{\"name\":\"r2\",\"env\":\"Server\"}\n"])</script>
+    <script>self.__next_f.push([1, "4:I[\"(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js\",[\"app-pages-internals\",\"static/chunks/app-pages-internals.js\"],\"\"]\n6:I[\"(app-pages-browser)/./node_modules/next/dist/client/components/client-page.js\",[\"app-pages-internals\",\"static/chunks/app-pages-internals.js\"],\"ClientPageRoot\"]\n7:I[\"(app-pages-browser)/./src/app/(dashboard)/office/[productId]/page.tsx\",[\"app/(dashboard)/office/[productId]/page\",\"static/chunks/app/(dashboard)/office/%5BproductId%5D/page.js\"],\"default\",1]\n8:I[\"(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js\",[\"app-pages-internals\",\"static/chunks/app-pages-internals.js\"],\"\"]\na:I[\"(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js\",[\"app-pages-internals\",\"static/chunks/app-pages-internals.js\"],\"\"]\nb:I[\"(app-pages-browser)/./src/app/(dashboard)/layout.tsx\",[\"app/(dashboard)/layout\",\"static/chunks/app/(dashboard)/layout.js\"],\"default\",1]\ne:I[\"(app-pages-browser)/./src/components/ErrorBoundary.tsx\",[\"app/layout\",\"static/chunks/app/layout.js\"],\"ErrorBoundary\"]\nf:I[\"(app-pages-browser)/./src/components/providers.tsx\",[\"app/layout\",\"static/chunks/app/layout.js\"],\"Providers\"]\n17:I[\"(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js\",[\"app-pages-internals\",\"static/chunks/app-pages-internals.js\"],\"\"]\n5:D{\"name\":\"\",\"env\":\"Server\"}\n9:[\"productId\",\"491d9b9b-5f30-423b-9fd0-8f4e38392709\",\"d\"]\nc:D{\"name\":\"NotFound\",\"env\":\"Server\"}\nc:[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-sch"])</script>
+    <script>self.__next_f.push([1, "eme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]]\nd:D{\"name\":\"RootLayout\",\"env\":\"Server\"}\n10:D{\"name\":\"NotFound\",\"env\":\"Server\"}\n11:{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"}\n12:{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"}\n13:{\"display\":\"inline-block\"}\n14:{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0}\n10:[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":\"$11\",\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":\"$12\",\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":\"$13\",\"children\":[\"$\",\"h2\",null,{\"style\":\"$14\",\"children\":\"This page could not be found.\"}]}]]}]}]]\nd:[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[\"$\",\"body\",null,{\"className\":\"__className_f367f3\",\"children\":[\"$\",\"$Le\",null,{\"children\":[\"$\",\"$Lf\",null,{\"children\":[\"$\",\"$L8\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":"])</script>
+    <script>self.__next_f.push([1, "[\"$\",\"$La\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$10\",\"notFoundStyles\":[]}]}]}]}]}]\n15:D{\"name\":\"rQ\",\"env\":\"Server\"}\n15:null\n16:D{\"name\":\"\",\"env\":\"Server\"}\n18:[]\n"])</script>
+    <script>self.__next_f.push([1, "0:[\"$\",\"$L4\",null,{\"buildId\":\"development\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"office\",\"491d9b9b-5f30-423b-9fd0-8f4e38392709\"],\"initialTree\":[\"\",{\"children\":[\"(dashboard)\",{\"children\":[\"office\",{\"children\":[[\"productId\",\"491d9b9b-5f30-423b-9fd0-8f4e38392709\",\"d\"],{\"children\":[\"__PAGE__\",{}]}]}]}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"(dashboard)\",{\"children\":[\"office\",{\"children\":[[\"productId\",\"491d9b9b-5f30-423b-9fd0-8f4e38392709\",\"d\"],{\"children\":[\"__PAGE__\",{},[[\"$L5\",[\"$\",\"$L6\",null,{\"props\":{\"params\":{\"productId\":\"491d9b9b-5f30-423b-9fd0-8f4e38392709\"},\"searchParams\":{}},\"Component\":\"$7\"}],[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/app/(dashboard)/office/%5BproductId%5D/page.css?v=1766354063631\",\"precedence\":\"next_static/css/app/(dashboard)/office/[productId]/page.css\",\"crossOrigin\":\"$undefined\"}]]],null],null]},[null,[\"$\",\"$L8\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"(dashboard)\",\"children\",\"office\",\"children\",\"$9\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$La\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[null,[\"$\",\"$L8\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"(dashboard)\",\"children\",\"office\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$La\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[[null,[\"$\",\"$Lb\",null,{\"children\":[\"$\",\"$L8\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"(dashboard)\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$La\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$c\",\"notFoundStyles\":[]}],\"params\":{}}]],null],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/app/layout.css?v=1766354063631\",\"precedence\":\"next_static/css/app/layout.css\",\"crossOrigin\":\"$undefined\"}]],\"$d\"],null],null],\"couldBeIntercepted\":false,\"initialHead\":[\"$15\",\"$L16\"],\"globalErrorComponent\":\"$17\",\"missingSlots\":\"$W18\"}]\n"])</script>
+    <script>self.__next_f.push([1, "16:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Emotix - AI Team Platform\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"Build and manage your virtual AI team with intelligent agents\"}],[\"$\",\"meta\",\"4\",{\"name\":\"next-size-adjust\"}]]\n5:null\n"])</script>
+    <next-route-announcer style="position: absolute;"></next-route-announcer><browser-mcp-container
+        data-wxt-shadow-root=""></browser-mcp-container>
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration>
+
+</html>
