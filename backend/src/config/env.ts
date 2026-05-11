@@ -95,6 +95,9 @@ const envSchema = z.object({
   
   // Serper (Web Search API) — Deprecated: replaced by SearXNG self-hosted (020-searxng-replace). Safe to remove from .env.
   SERPER_API_KEY: z.string().optional(),
+
+  // Tavily (Web Search API) — Optional third-tier fallback after SearXNG and Serper
+  TAVILY_API_KEY: z.string().optional(),
   
   // Stripe (Payment Processing)
   STRIPE_SECRET_KEY: z.string().min(1),
@@ -196,6 +199,9 @@ export const config = {
   },
   serper: {
     apiKey: env.SERPER_API_KEY, // Deprecated — not called when SearXNG is active
+  },
+  tavily: {
+    apiKey: env.TAVILY_API_KEY,
   },
   stripe: {
     secretKey: env.STRIPE_SECRET_KEY,

@@ -2,7 +2,8 @@
  * SearXNG Web Search Service — Resilient Search with Fallback Chain
  *
  * Primary: Self-hosted SearXNG (http://127.0.0.1:8888) — $0/query
- * Fallback: Serper API (https://google.serper.dev) — $0.001/query
+ * Fallback 1: Serper API (https://google.serper.dev) — $0.001/query
+ * Fallback 2: Tavily API (https://tavily.com) — configurable via TAVILY_API_KEY
  *
  * Resilience features:
  * - Redis cache (15-min TTL) — avoids duplicate queries
@@ -17,6 +18,7 @@
  */
 
 import axios from 'axios';
+import { tavily } from '@tavily/core';
 import { logger } from '../config/logger';
 import { redis } from '../config/redis';
 import { config } from '../config/env';
@@ -385,7 +387,7 @@ export class SearXNGService {
 
   // ─── Cost tracking ──────────────────────────────────────────────────────────
 
-  private static async trackCost(context: TrackingContext, latencyMs: number, provider: 'searxng' | 'serper'): Promise<void> {
+  private static async trackCost(context: TrackingContext, latencyMs: number, provider: 'searxng' | 'serper' | 'tavily'): Promise<void> {
     try {
       await CostTrackingService.logApiCall({
         workspaceId: context.workspaceId,
@@ -503,6 +505,40 @@ export class SearXNGService {
     return response.data;
   }
 
+  // ─── Tavily fallback search ─────────────────────────────────────────────────
+
+  private static async searchTavily(
+    query: string,
+    searchOptions: SerperSearchOptions
+  ): Promise<SerperResponse> {
+    const apiKey = config.tavily?.apiKey;
+    if (!apiKey) {
+      throw new Error('Tavily API key not configured — cannot fall back to Tavily');
+    }
+
+    logger.info('🔄 Falling back to Tavily API', { query: query.substring(0, 50) });
+
+    const client = tavily({ apiKey });
+
+    const response = await client.search(query, {
+      maxResults: searchOptions.num || 10,
+      searchDepth: 'basic',
+      topic: 'general',
+    });
+
+    const organic: SerperSearchResult[] = (response.results || []).map((r, idx) => ({
+      title: r.title,
+      link: r.url,
+      snippet: r.content,
+      position: idx + 1,
+    }));
+
+    return {
+      searchParameters: { q: query, type: 'tavily-fallback' },
+      organic,
+    };
+  }
+
   // ─── Public API (identical signatures to SerperService) ─────────────────────
 
   /**
@@ -510,6 +546,7 @@ export class SearXNGService {
    * 1. Check Redis cache
    * 2. Try SearXNG (if circuit is not OPEN)
    * 3. Fall back to Serper API on failure
+   * 4. Fall back to Tavily API if Serper also fails
    */
   static async search(
     query: string,
@@ -576,6 +613,7 @@ export class SearXNGService {
     }
 
     // 3. Fall back to Serper API
+    let serperErrorMsg = '';
     try {
       const result = await this.searchSerper(query, searchOptions);
       const latency = Date.now() - startTime;
@@ -596,16 +634,45 @@ export class SearXNGService {
 
       return result;
     } catch (serperError) {
-      const latency = Date.now() - startTime;
-      const errMsg = serperError instanceof Error ? serperError.message : String(serperError);
+      serperErrorMsg = serperError instanceof Error ? serperError.message : String(serperError);
 
-      logger.error('❌ Both SearXNG and Serper failed', {
+      logger.warn('⚠️ Serper fallback failed, attempting Tavily fallback', {
         query: query.substring(0, 50),
-        error: errMsg,
+        error: serperErrorMsg,
+      });
+    }
+
+    // 4. Fall back to Tavily API (third-tier)
+    try {
+      const result = await this.searchTavily(query, searchOptions);
+      const latency = Date.now() - startTime;
+
+      logger.info('✅ Tavily fallback search completed', {
+        query: query.substring(0, 50),
+        resultsCount: result.organic?.length || 0,
+        latency: `${latency}ms`,
+        provider: 'tavily-fallback',
+      });
+
+      await this.setCache(cacheKey, result);
+
+      if (trackingContext?.workspaceId) {
+        await this.trackCost(trackingContext, latency, 'tavily');
+      }
+
+      return result;
+    } catch (tavilyError) {
+      const latency = Date.now() - startTime;
+      const tavilyErrMsg = tavilyError instanceof Error ? tavilyError.message : String(tavilyError);
+
+      logger.error('❌ All search providers failed (SearXNG, Serper, Tavily)', {
+        query: query.substring(0, 50),
+        serperError: serperErrorMsg,
+        tavilyError: tavilyErrMsg,
         latency: `${latency}ms`,
       });
 
-      throw new Error(`Search unavailable — SearXNG circuit ${this.circuitState}, Serper fallback failed: ${errMsg}`);
+      throw new Error(`Search unavailable — SearXNG circuit ${this.circuitState}, Serper failed: ${serperErrorMsg}, Tavily failed: ${tavilyErrMsg}`);
     }
   }
 
