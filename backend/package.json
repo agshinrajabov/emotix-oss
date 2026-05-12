@@ -31,7 +31,7 @@
     "@google-analytics/data": "^5.2.1",
     "@google/generative-ai": "^0.24.1",
     "@resvg/resvg-js": "^2.6.2",
-    "@sentry/node": "^10.22.0",
+    "@sentry/node": "^10.53.0",
     "@stripe/stripe-js": "^8.2.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/passport": "^1.0.17",
