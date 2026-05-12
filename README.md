@@ -536,6 +536,26 @@ If you build something cool with this codebase, [open an issue](https://github.c
 
 <br />
 
+## 🔒 Security & Maintenance Status
+
+> **This repository is archived and unmaintained.**
+
+This was the production codebase of a real SaaS that was shut down. It's released as a learning resource and starting point, **not a security-audited library**.
+
+Known issues you should review before deploying anything based on this code:
+
+- **CodeQL flagged ~11 errors and ~19 warnings** on the final commit, including reflected XSS in a couple of routes, path-injection risks in upload/deploy services, missing CSRF middleware, and clear-text logging of sensitive values. These are unpatched.
+- **All API keys, database credentials, and OAuth secrets** referenced in `.env.example` files were rotated before this repository was published. The production environment those secrets pointed to no longer exists. Treat any string that looks like a key in this repo as a placeholder.
+- **Dependencies are pinned to versions current as of May 2026** and will go out of date. Run `npm audit` and update before using in production.
+
+If you fork this and put it in front of real users, **you are responsible for fixing the above**. I will not be patching them.
+
+<br />
+
+---
+
+<br />
+
 ## 📜 License
 
 **MIT** — see [LICENSE](./LICENSE)
